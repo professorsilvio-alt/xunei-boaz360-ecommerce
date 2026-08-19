@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de iPhones | Xunei & Boaz360{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="catalog-layout">
+        <!-- Sidebar Filters (Slide 02) -->
+        <aside class="filter-sidebar">
+            <form action="{{ url_for('store.catalog') }}" method="GET" id="filter-form">
+                <div class="filter-title">
+                    <span>Filtros Avançados</span>
+                    <a href="{{ url_for('store.catalog') }}" style="font-size: 0.78rem; color: #d4af37; text-decoration: underline;">Limpar</a>
+                </div>
+
+                <!-- Model Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Modelos</div>
+                    <div class="filter-options">
+                        {% for m in models %}
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="model" value="{{ m }}" {% if selected_model == m %}checked{% endif %} onchange="document.getElementById('filter-form').submit()">
+                                <span>{{ m }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Storage Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Armazenamento</div>
+                    <div class="filter-storage-btns">
+                        {% for st in storages %}
+                            <label class="storage-btn-filter {% if selected_storage == st %}active{% endif %}">
+                                <input type="radio" name="storage" value="{{ st }}" {% if selected_storage == st %}checked{% endif %} style="display:none;" onchange="document.getElementById('filter-form').submit()">
+                                {{ st }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Condition Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Condição</div>
+                    <div class="filter-options">
+                        {% for cond in conditions %}
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="condition" value="{{ cond }}" {% if selected_condition == cond %}checked{% endif %} onchange="document.getElementById('filter-form').submit()">
+                                <span>{{ cond }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="filter-group">
+                    <div class="filter-group-title">Cor do Aparelho</div>
+                    <div class="filter-options">
+                        {% for col in colors %}
+                            <label class="filter-checkbox-label">
+                                <input type="radio" name="color" value="{{ col }}" {% if selected_color == col %}checked{% endif %} onchange="document.getElementById('filter-form').submit()">
+                                <span>{{ col }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Hidden search query if any -->
+                {% if search_query %}
+                    <input type="hidden" name="q" value="{{ search_query }}">
+                {% endif %}
+            </form>
+        </aside>
+
+        <!-- Product Grid Area -->
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; background: var(--bg-card); padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border-subtle);">
+                <div style="color: #94a3b8; font-size: 0.9rem;">
+                    Exibindo <strong style="color: #fff;">{{ products|length }}</strong> modelos disponíveis
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 0.85rem; color: #94a3b8;">Ordenar por:</span>
+                    <select onchange="location.href='{{ url_for('store.catalog') }}?sort=' + this.value + '{% if selected_model %}&model={{ selected_model }}{% endif %}{% if selected_storage %}&storage={{ selected_storage }}{% endif %}{% if selected_condition %}&condition={{ selected_condition }}{% endif %}'" style="background: rgba(255,255,255,0.08); border: 1px solid var(--border-subtle); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem;">
+                        <option value="featured" {% if selected_sort == 'featured' %}selected{% endif %}>Destaques</option>
+                        <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Menor Preço</option>
+                        <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Maior Preço</option>
+                        <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Mais Recentes</option>
+                    </select>
+                </div>
+            </div>
+
+            {% if products %}
+                <div class="products-grid">
+                    {% for product in products %}
+                        <div class="product-card">
+                            <span class="product-tag-condition">{{ product.condition }}</span>
+                            {% if product.battery_health and product.battery_health < 100 %}
+                                <span class="product-battery-badge">🔋 {{ product.battery_health }}%</span>
+                            {% endif %}
+
+                            <a href="{{ url_for('store.product_detail', product_id=product.id) }}" class="product-img-box">
+                                <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+                            </a>
+
+                            <div class="product-meta">
+                                <span class="product-storage-pill">{{ product.storage }}</span>
+                                <span class="product-storage-pill" style="color: #d4af37;">{{ product.color }}</span>
+                            </div>
+
+                            <a href="{{ url_for('store.product_detail', product_id=product.id) }}" class="product-name">
+                                {{ product.name }}
+                            </a>
+
+                            <div class="product-pricing">
+                                {% if product.sale_price %}
+                                    <div class="price-original">{{ product.price|currency }}</div>
+                                {% endif %}
+                                <div class="price-current">{{ product.current_price|currency }}</div>
+                                <div class="price-installments">ou 12x de {{ (product.current_price / 12)|currency }} sem juros</div>
+
+                                <div class="card-actions">
+                                    <a href="{{ url_for('store.product_detail', product_id=product.id) }}" class="btn-gold" style="padding: 10px 16px; font-size: 0.88rem;">
+                                        Comprar
+                                    </a>
+                                    <button class="btn-outline btn-add-cart" data-id="{{ product.id }}" style="padding: 10px 14px;" title="Adicionar ao Carrinho">
+                                        🛒
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 80px 20px; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-subtle);">
+                    <div style="font-size: 3rem; margin-bottom: 16px;">🔍</div>
+                    <h3 style="color: #fff; margin-bottom: 8px;">Nenhum modelo encontrado</h3>
+                    <p style="color: #94a3b8; margin-bottom: 24px;">Tente ajustar os filtros ou termo de busca para encontrar o aparelho desejado.</p>
+                    <a href="{{ url_for('store.catalog') }}" class="btn-gold">Limpar Filtros</a>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta Comercial Executiva - Boaz360 & Xunei</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #070709; color: #f8fafc; line-height: 1.6; }
+        
+        .page-container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+        
+        /* Slide / Card Container */
+        .proposal-card {
+            background: #0f1118;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 48px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-card {
+            background: linear-gradient(135deg, #070709 0%, #151824 50%, #070709 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+            padding: 80px 48px;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Outfit', sans-serif; letter-spacing: -0.02em; }
+        
+        .badge-gold {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid #d4af37;
+            color: #f5d77f;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 24px;
+        }
+
+        .cover-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .cover-title span {
+            background: linear-gradient(135deg, #ffffff, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .proponent-box {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 20px 32px;
+            display: inline-block;
+            margin-top: 32px;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        .feature-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .feature-box:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.03);
+        }
+
+        .feature-box h4 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-box p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+
+        .timeline-table th {
+            text-align: left;
+            padding: 14px;
+            border-bottom: 1px solid #d4af37;
+            color: #d4af37;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .timeline-table td {
+            padding: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.92rem;
+        }
+
+        .signature-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed rgba(212, 175, 55, 0.4);
+            border-radius: 14px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .signature-line {
+            width: 250px;
+            height: 1px;
+            background: #94a3b8;
+            margin: 40px auto 10px auto;
+        }
+
+        @media print {
+            body { background: #fff; color: #000; }
+            .proposal-card { border: 1px solid #ddd; box-shadow: none; page-break-after: always; background: #fff; color: #000; }
+            .cover-title span, h1, h2, h3, h4 { color: #000 !important; -webkit-text-fill-color: #000 !important; }
+            p, span, td { color: #333 !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- CAPA (Slide 01) -->
+        <div class="proposal-card cover-card">
+            <div style="font-size: 2rem; font-weight: 900; color: #d4af37; margin-bottom: 12px; letter-spacing: 2px;">
+                BOAZ360
+            </div>
+            <div style="font-size: 0.75rem; color: #94a3b8; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 32px;">
+                Soluções Tecnológicas e Empresariais
+            </div>
+
+            <span class="badge-gold">PROPOSTA COMERCIAL EXECUTIVA</span>
+            <h1 class="cover-title">
+                Desenvolvimento de Plataforma<br>
+                <span>E-Commerce Premium para iPhones</span>
+            </h1>
+
+            <div class="proponent-box">
+                <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;">Proponente</div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: #fff;">XUNEI</div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 40px; margin-top: 40px; font-size: 0.85rem; color: #94a3b8;">
+                <div>📅 Data: <strong>16 de Maio de 2025</strong></div>
+                <div>⏳ Validade: <strong>30 dias</strong></div>
+                <div>🛡️ Garantia: <strong>90 dias</strong></div>
+            </div>
+
+            <div style="margin-top: 40px; font-size: 0.82rem; color: #d4af37; letter-spacing: 1px;">
+                TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS.
+            </div>
+        </div>
+
+        <!-- APRESENTAÇÃO & RESUMO EXECUTIVO (Slide 02 & 03) -->
+        <div class="proposal-card">
+            <div class="grid-2">
+                <div>
+                    <span class="badge-gold">01 • APRESENTAÇÃO DA BOAZ360</span>
+                    <h2 style="font-size: 1.8rem; color: #fff; margin-bottom: 16px;">Parceria Estratégica em Tecnologia</h2>
+                    <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 24px;">
+                        A <strong>Boaz360 Soluções Tecnológicas e Gestão Empresarial</strong> é uma empresa especializada no desenvolvimento de soluções digitais personalizadas, automação de processos, transformação digital e gestão estratégica. Nosso propósito é entregar tecnologia de alta performance que impulsione negócios, aumente a produtividade e gere resultados sustentáveis para nossos clientes.
+                    </p>
+                    <div class="grid-2">
+                        <div class="feature-box">
+                            <h4 style="font-size: 0.95rem;">🎯 Foco em Resultados</h4>
+                            <p style="font-size: 0.82rem;">Estratégias orientadas a conversão e margem de lucro.</p>
+                        </div>
+                        <div class="feature-box">
+                            <h4 style="font-size: 0.95rem;">⚡ Tecnologia de Ponta</h4>
+                            <p style="font-size: 0.82rem;">Python 3.12, Flask, PostgreSQL e design moderno.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="badge-gold">02 • RESUMO EXECUTIVO</span>
+                    <h2 style="font-size: 1.8rem; color: #fff; margin-bottom: 16px;">A Plataforma Xunei</h2>
+                    <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 20px;">
+                        Esta proposta apresenta a criação de uma plataforma de e-commerce exclusiva para venda de iPhones novos e seminovos, com design premium, experiência de compra intuitiva, integração completa com Mercado Pago e painel administrativo robusto e de fácil gestão.
+                    </p>
+                    <p style="color: #94a3b8; font-size: 0.95rem;">
+                        A solução foi planejada para oferecer segurança, performance e escalabilidade, garantindo a melhor experiência para seus clientes e total controle para o seu negócio.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- OBJETIVOS & DIFERENCIAIS (Slide 04 & 05) -->
+        <div class="proposal-card">
+            <div class="grid-2">
+                <div>
+                    <span class="badge-gold">03 • OBJETIVOS DO PROJETO</span>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px;">
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Criar uma loja virtual exclusiva para venda de iPhones.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Oferecer experiência de compra premium e intuitiva (estilo Apple e Tesla).
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Integrar meios de pagamento seguros e confiáveis (PIX e Cartão).
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Automatizar o processo de vendas e gestão operacional de pedidos.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Centralizar e simplificar a gestão de estoque e clientes.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✓</span> Garantir segurança, estabilidade e alto desempenho.
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <span class="badge-gold">04 • DIFERENCIAIS DA SOLUÇÃO</span>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px;">
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Plataforma 100% customizada e exclusiva para iPhones.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Identidade visual futurista nas cores preto, dourado e prata.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Estrutura modular preparada para rápido crescimento do catálogo.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Administração simples e intuitiva, sem complexidade desnecessária.
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Baixo custo operacional de hospedagem (PythonAnywhere).
+                        </li>
+                        <li style="display: flex; gap: 12px; color: #f1f5f9;">
+                            <span style="color: #d4af37;">✦</span> Canal direto de fechamento via WhatsApp integrado.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TECNOLOGIAS & ESCOPO (Slide 05 & 06) -->
+        <div class="proposal-card">
+            <span class="badge-gold">05 • ARQUITETURA TECNOLÓGICA & ESCOPO</span>
+            <div class="grid-4" style="margin-top: 20px;">
+                <div class="feature-box">
+                    <h4>🐍 Backend</h4>
+                    <p>Python 3.12, Flask, SQLAlchemy, PostgreSQL e Gunicorn WSGI.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>🎨 Frontend</h4>
+                    <p>HTML5, CSS3 Luxury Design System, Bootstrap 5 e Vanilla JS.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>💳 Integrações</h4>
+                    <p>Mercado Pago (PIX com QR Code dinâmico + Cartão) e WhatsApp Business.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>☁️ Hospedagem</h4>
+                    <p>Ambiente otimizado PythonAnywhere com certificado SSL ativo.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CRONOGRAMA & GARANTIA (Slide 08 & 10) -->
+        <div class="proposal-card">
+            <span class="badge-gold">08 • CRONOGRAMA DE EXECUÇÃO (45 DIAS CORRIDOS)</span>
+            <table class="timeline-table">
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Descrição da Fase</th>
+                        <th>Prazo Estimado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Planejamento e Levantamento de Requisitos</td><td>2 dias</td></tr>
+                    <tr><td>2</td><td>Arquitetura e Modelagem do Banco de Dados</td><td>3 dias</td></tr>
+                    <tr><td>3</td><td>Desenvolvimento Frontend (Vitrine e Checkout)</td><td>10 dias</td></tr>
+                    <tr><td>4</td><td>Desenvolvimento Backend e Regras de Negócio</td><td>10 dias</td></tr>
+                    <tr><td>5</td><td>Integrações (Mercado Pago e WhatsApp)</td><td>5 dias</td></tr>
+                    <tr><td>6</td><td>Painel Administrativo e Dashboards</td><td>7 dias</td></tr>
+                    <tr><td>7</td><td>Testes, Auditoria e Homologação</td><td>5 dias</td></tr>
+                    <tr><td>8</td><td>Implantação e Treinamento Operacional</td><td>2 dias</td></tr>
+                    <tr style="font-weight: 800; color: #fff; background: rgba(212, 175, 55, 0.1);">
+                        <td colspan="2">PRAZO TOTAL ESTIMADO</td>
+                        <td style="color: #d4af37;">45 DIAS CORRIDOS</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ACEITE & ASSINATURA (Slide 11) -->
+        <div class="proposal-card">
+            <span class="badge-gold">11 • ACEITE E ASSINATURA</span>
+            <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 32px;">
+                Declaro que li e estou de acordo com todos os termos, escopo técnico, cronograma e condições descritos nesta proposta comercial.
+            </p>
+
+            <div class="grid-2">
+                <div class="signature-box">
+                    <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase;">Contratante</div>
+                    <div style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-top: 6px;">XUNEI</div>
+                    <div class="signature-line"></div>
+                    <div style="font-size: 0.82rem; color: #94a3b8;">Assinatura / Data: ____/____/2025</div>
+                </div>
+
+                <div class="signature-box">
+                    <div style="font-size: 0.8rem; color: #94a3b8; text-transform: uppercase;">Contratada</div>
+                    <div style="font-size: 1.3rem; font-weight: 800; color: #d4af37; margin-top: 6px;">BOAZ360 SOLUÇÕES</div>
+                    <div class="signature-line"></div>
+                    <div style="font-size: 0.82rem; color: #94a3b8;">Assinatura / Data: 16/05/2025</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px; font-size: 0.85rem; color: #94a3b8;">
+                Boaz360 Soluções Tecnológicas e Gestão Empresarial • (11) 94595-6609 • contato@boaz360.com • www.boaz360.com
+            </div>
+        </div>
+    </div>
+</body>
+</html>

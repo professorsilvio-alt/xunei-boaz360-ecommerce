@@ -1,0 +1,145 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}{% if product %}Editar Produto #{{ product.id }}{% else %}Novo Produto{% endif %} | Boaz360 Admin{% endblock %}
+{% block page_title %}{% if product %}Editar Produto #{{ product.id }}{% else %}Cadastro de Produto{% endif %}{% endblock %}
+{% block page_subtitle %}Preencha os detalhes técnicos, fotos e precificação do iPhone.{% endblock %}
+
+{% block content %}
+<div class="glass-panel" style="padding: 32px;">
+    <!-- Form Tabs (Slide 07) -->
+    <div class="form-tabs">
+        <button class="tab-btn active" type="button" onclick="switchTab('info', this)">Informações</button>
+        <button class="tab-btn" type="button" onclick="switchTab('images', this)">Imagens</button>
+        <button class="tab-btn" type="button" onclick="switchTab('specs', this)">Especificações</button>
+        <button class="tab-btn" type="button" onclick="switchTab('seo', this)">SEO</button>
+    </div>
+
+    <form method="POST">
+        <!-- Tab 1: Informações Gerais (Slide 07) -->
+        <div id="tab-info" class="tab-content-area">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label class="form-label">Modelo *</label>
+                    <select name="model" class="form-control" required>
+                        {% for m in ['iPhone 16 Pro Max', 'iPhone 16 Pro', 'iPhone 16 Plus', 'iPhone 16', 'iPhone 15 Pro Max', 'iPhone 15 Pro', 'iPhone 15', 'iPhone 14 Pro Max', 'iPhone 14', 'iPhone 13', 'AirPods Pro 2'] %}
+                            <option value="{{ m }}" {% if product and product.model == m %}selected{% endif %}>{{ m }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nome de Exibição do Produto</label>
+                    <input type="text" name="name" value="{{ product.name if product else '' }}" placeholder="Ex: iPhone 16 Pro Max 256GB - Titânio Natural" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Armazenamento *</label>
+                    <select name="storage" class="form-control">
+                        {% for st in ['128GB', '256GB', '512GB', '1TB'] %}
+                            <option value="{{ st }}" {% if product and product.storage == st %}selected{% endif %}>{{ st }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Cor do Aparelho *</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" name="color" value="{{ product.color if product else 'Titânio Natural' }}" class="form-control" placeholder="Titânio Natural">
+                        <input type="color" name="color_hex" value="{{ product.color_hex if product else '#9e978e' }}" style="height: 44px; width: 60px; background: none; border: 1px solid var(--border-subtle); border-radius: 6px; cursor: pointer;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Condição *</label>
+                    <select name="condition" class="form-control">
+                        <option value="Novo Lacrado" {% if product and product.condition == 'Novo Lacrado' %}selected{% endif %}>Novo Lacrado (Garantia Apple 1 ano)</option>
+                        <option value="Seminovo Premium A+" {% if product and product.condition == 'Seminovo Premium A+' %}selected{% endif %}>Seminovo - Excelente (Grau A+)</option>
+                        <option value="Vitrine" {% if product and product.condition == 'Vitrine' %}selected{% endif %}>Aparelho de Vitrine</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Saúde da Bateria (%) *</label>
+                    <input type="number" name="battery_health" min="80" max="100" value="{{ product.battery_health if product else 100 }}" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preço Original (R$) *</label>
+                    <input type="number" step="0.01" name="price" value="{{ product.price if product else '' }}" placeholder="9499.00" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Preço Promocional de Venda (R$)</label>
+                    <input type="number" step="0.01" name="sale_price" value="{{ product.sale_price if product and product.sale_price else '' }}" placeholder="8999.00" class="form-control">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Quantidade em Estoque</label>
+                    <input type="number" name="stock" value="{{ product.stock if product else 5 }}" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 30px;">
+                    <input type="checkbox" name="featured" id="featured" {% if product and product.featured %}checked{% endif %} style="width: 20px; height: 20px; accent-color: var(--gold-primary);">
+                    <label for="featured" class="form-label" style="margin-bottom: 0; cursor: pointer;">Exibir como Produto em Destaque na Home</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Imagens (Slide 07) -->
+        <div id="tab-images" class="tab-content-area" style="display: none;">
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label class="form-label">URL da Imagem Principal</label>
+                <input type="text" name="image_url" id="image_url_input" value="{{ product.image_url if product else 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800' }}" class="form-control">
+            </div>
+
+            <div style="margin-bottom: 24px;">
+                <label class="form-label">Galeria de Pré-visualização</label>
+                <div style="display: flex; gap: 16px;">
+                    <div style="width: 100px; height: 100px; border: 1px solid var(--admin-border); border-radius: 8px; padding: 6px; background: rgba(255,255,255,0.02); display: flex; align-items: center; justify-content: center;">
+                        <img id="img-preview" src="{{ product.image_url if product else 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800' }}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Especificações -->
+        <div id="tab-specs" class="tab-content-area" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">Descrição Detalhada do Produto</label>
+                <textarea name="description" rows="5" class="form-control">{{ product.description if product else '' }}</textarea>
+            </div>
+        </div>
+
+        <!-- Tab 4: SEO -->
+        <div id="tab-seo" class="tab-content-area" style="display: none;">
+            <div class="form-group">
+                <label class="form-label">Slug URL Amigável</label>
+                <input type="text" readonly value="{{ product.slug if product else 'gerado-automaticamente' }}" class="form-control" style="opacity: 0.7;">
+            </div>
+        </div>
+
+        <!-- Footer Actions (Slide 07) -->
+        <div style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px; border-top: 1px solid var(--admin-border); padding-top: 20px;">
+            <a href="{{ url_for('admin.products') }}" class="btn-outline">Cancelar</a>
+            <button type="submit" class="btn-gold" style="padding: 12px 32px;">
+                Salvar Produto
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content-area').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).style.display = 'block';
+    btn.classList.add('active');
+}
+
+document.getElementById('image_url_input')?.addEventListener('input', (e) => {
+    document.getElementById('img-preview').src = e.target.value;
+});
+</script>
+{% endblock %}

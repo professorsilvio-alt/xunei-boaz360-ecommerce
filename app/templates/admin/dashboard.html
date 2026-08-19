@@ -1,0 +1,182 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Dashboard Executivo | Boaz360 & Xunei{% endblock %}
+{% block page_title %}Dashboard Gerencial{% endblock %}
+{% block page_subtitle %}Métricas de vendas, conversão e faturamento em tempo real.{% endblock %}
+
+{% block content %}
+<!-- KPI Grid (Slide 06) -->
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Vendas Hoje</div>
+        <div class="kpi-value">{{ vendas_hoje|currency }}</div>
+        <span class="kpi-delta positive">▲ +12.5% vs ontem</span>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Faturamento Total</div>
+        <div class="kpi-value">{{ faturamento_total|currency }}</div>
+        <span class="kpi-delta positive">▲ +18.3% este mês</span>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Pedidos Concluídos</div>
+        <div class="kpi-value">{{ total_orders }}</div>
+        <span class="kpi-delta positive">▲ +5.2%</span>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">Base de Clientes</div>
+        <div class="kpi-value">{{ total_customers }}</div>
+        <span class="kpi-delta positive">▲ +8.7% novos</span>
+    </div>
+</div>
+
+<!-- Charts Grid (Slide 06) -->
+<div class="charts-grid">
+    <!-- 7-Day Sales Line Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Vendas (Últimos 7 dias)</h3>
+            <span style="font-size: 0.8rem; color: #d4af37; background: rgba(212, 175, 55, 0.1); padding: 4px 10px; border-radius: 20px;">
+                Faturamento Diário
+            </span>
+        </div>
+        <div style="height: 280px;">
+            <canvas id="salesLineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Orders by Status Donut Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <h3>Pedidos por Status</h3>
+            <span style="font-size: 0.8rem; color: #94a3b8;">Taxa de Aprovação</span>
+        </div>
+        <div style="height: 280px; display: flex; align-items: center; justify-content: center;">
+            <canvas id="statusDonutChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Orders Table -->
+<div class="admin-table-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3 style="font-size: 1.15rem; color: #fff;">Últimos Pedidos Recebidos</h3>
+        <a href="{{ url_for('admin.orders') }}" style="color: #d4af37; font-size: 0.85rem; font-weight: 600;">Ver todos os pedidos →</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Cliente</th>
+                <th>Data</th>
+                <th>Pagamento</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+                <tr>
+                    <td style="font-weight: 700; color: #fff;">#{{ order.order_number }}</td>
+                    <td>{{ order.customer.name if order.customer else 'Cliente' }}</td>
+                    <td style="color: #94a3b8; font-size: 0.82rem;">{{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td><span style="color: #d4af37;">{{ order.payment_method }}</span></td>
+                    <td style="font-weight: 700; color: #fff;">{{ order.total|currency }}</td>
+                    <td>
+                        <span class="status-pill status-{{ order.payment_status.lower() }}">
+                            {{ order.payment_status }}
+                        </span>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. Sales Line Chart
+    const ctxLine = document.getElementById('salesLineChart').getContext('2d');
+    const salesGradient = ctxLine.createLinearGradient(0, 0, 0, 300);
+    salesGradient.addColorStop(0, 'rgba(212, 175, 55, 0.4)');
+    salesGradient.addColorStop(1, 'rgba(212, 175, 55, 0.0)');
+
+    new Chart(ctxLine, {
+        type: 'line',
+        data: {
+            labels: {{ sales_labels|safe }},
+            datasets: [{
+                label: 'Faturamento (R$)',
+                data: {{ sales_values|safe }},
+                borderColor: '#d4af37',
+                borderWidth: 3,
+                pointBackgroundColor: '#f5d77f',
+                pointBorderColor: '#070709',
+                pointRadius: 5,
+                backgroundColor: salesGradient,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ' R$ ' + context.parsed.y.toLocaleString('pt-BR');
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { color: '#8e9bb0' }
+                },
+                y: {
+                    grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                    ticks: { 
+                        color: '#8e9bb0',
+                        callback: function(value) { return 'R$ ' + (value / 1000) + 'k'; }
+                    }
+                }
+            }
+        }
+    });
+
+    // 2. Status Donut Chart
+    const ctxDonut = document.getElementById('statusDonutChart').getContext('2d');
+    new Chart(ctxDonut, {
+        type: 'doughnut',
+        data: {
+            labels: ['Pago', 'Pendente', 'Cancelado'],
+            datasets: [{
+                data: [{{ status_pago }}, {{ status_pendente }}, {{ status_cancelado }}],
+                backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c'],
+                borderColor: '#0f1118',
+                borderWidth: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { color: '#8e9bb0', padding: 14 }
+                }
+            },
+            cutout: '70%'
+        }
+    });
+});
+</script>
+{% endblock %}

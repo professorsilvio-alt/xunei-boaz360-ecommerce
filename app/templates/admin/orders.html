@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestão de Pedidos | Boaz360 Admin{% endblock %}
+{% block page_title %}Controle de Pedidos{% endblock %}
+{% block page_subtitle %}Gerencie status de pagamento, emissão e rastreamento de entregas.{% endblock %}
+
+{% block content %}
+<div class="admin-table-card">
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Pedido</th>
+                <th>Cliente / Contato</th>
+                <th>Data</th>
+                <th>Itens</th>
+                <th>Método</th>
+                <th>Total</th>
+                <th>Pagamento</th>
+                <th>Status Envio</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for o in orders %}
+                <tr>
+                    <td style="font-weight: 800; color: #fff;">#{{ o.order_number }}</td>
+                    <td>
+                        <div style="font-weight: 600; color: #fff;">{{ o.customer.name if o.customer else 'Cliente' }}</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">{{ o.customer.phone if o.customer else '' }}</div>
+                    </td>
+                    <td style="color: #94a3b8; font-size: 0.82rem;">{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        <span style="font-size: 0.85rem; color: var(--titanium);">
+                            {{ o.items|length }} item(ns)
+                        </span>
+                    </td>
+                    <td><span style="color: #d4af37; font-weight: 600;">{{ o.payment_method }}</span></td>
+                    <td style="font-weight: 800; color: #fff;">{{ o.total|currency }}</td>
+                    <td>
+                        <span class="status-pill status-{{ o.payment_status.lower() }}">
+                            {{ o.payment_status }}
+                        </span>
+                    </td>
+                    <td>
+                        <span style="color: #fff; font-size: 0.85rem; font-weight: 600;">
+                            {{ o.order_status }}
+                        </span>
+                    </td>
+                    <td>
+                        <form method="POST" action="{{ url_for('admin.update_order_status', id=o.id) }}" style="display: flex; gap: 6px;">
+                            <select name="payment_status" style="background: rgba(255,255,255,0.08); border: 1px solid var(--admin-border); color: #fff; font-size: 0.75rem; padding: 4px; border-radius: 4px;">
+                                <option value="Pago" {% if o.payment_status == 'Pago' %}selected{% endif %}>Pago</option>
+                                <option value="Pendente" {% if o.payment_status == 'Pendente' %}selected{% endif %}>Pendente</option>
+                                <option value="Cancelado" {% if o.payment_status == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+                            </select>
+                            <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 0.75rem;">OK</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone Prime | Xunei & Boaz360 - Interactive Showcase</title>
+    
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="app/static/css/main.css">
+    <link rel="stylesheet" href="app/static/css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Mode Switcher Floating Bar */
+        .mode-switcher {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 99999;
+            background: rgba(14, 16, 22, 0.9);
+            border: 1px solid #d4af37;
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .mode-btn.active {
+            background: #d4af37;
+            color: #070709;
+        }
+
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Mode Switcher for Interactive Testing -->
+    <div class="mode-switcher">
+        <button class="mode-btn active" onclick="switchView('store', this)">📱 Loja Virtual (Vitrine)</button>
+        <button class="mode-btn" onclick="switchView('product', this)">🔍 Detalhes do iPhone</button>
+        <button class="mode-btn" onclick="switchView('cart', this)">🛒 Carrinho</button>
+        <button class="mode-btn" onclick="switchView('checkout', this)">💳 Checkout PIX/Cartão</button>
+        <button class="mode-btn" onclick="switchView('admin', this)">📊 Painel Admin (Slide 06)</button>
+        <button class="mode-btn" onclick="switchView('proposal', this)">📄 Proposta Executiva</button>
+    </div>
+
+    <!-- 1. STORE VIEW (HOME + CATALOG) -->
+    <div id="view-store" class="view-section active">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <span>✦ TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS • GARANTIA DE 90 DIAS • PARCELAMENTO EM ATÉ 18X</span>
+        </div>
+
+        <nav class="glass-nav">
+            <div class="navbar">
+                <div class="brand-logo">
+                    <div class="brand-logo-icon"></div>
+                    <div>
+                        <div class="brand-logo-text">iPhone Prime</div>
+                        <span class="brand-logo-sub">Xunei • Boaz360</span>
+                    </div>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active">Início</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchView('store', document.querySelectorAll('.mode-btn')[0])">iPhones</a></li>
+                    <li><a href="#" class="nav-link" onclick="switchView('store', document.querySelectorAll('.mode-btn')[0])">Seminovos</a></li>
+                    <li><a href="#" class="nav-link">Acessórios</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=5511945956609" target="_blank" class="nav-link">Atendimento</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <div class="search-input-box">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" placeholder="Buscar iPhone 16...">
+                    </div>
+                    <button class="cart-btn" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">
+                        <svg width="20" height="20" fill="none" stroke="#d4af37" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span class="cart-badge" style="display:inline-block;">2</span>
+                    </button>
+                    <button class="btn-outline" style="padding:8px 16px; font-size:0.82rem;" onclick="switchView('admin', document.querySelectorAll('.mode-btn')[4])">
+                        Painel
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <div class="hero-tag"><span>✦</span> LANÇAMENTO OFICIAL 2025</div>
+                        <h1 class="hero-title">iPhones que elevam <span>suas possibilidades.</span></h1>
+                        <p class="hero-subtitle">Design aeroespacial em Titânio, chip A18 Pro ultrarrápido e câmeras cinematográficas de 48 MP. Novos e seminovos certificados com 90 dias de garantia.</p>
+                        <div class="hero-cta-group">
+                            <button class="btn-gold" onclick="switchView('product', document.querySelectorAll('.mode-btn')[1])">Ver iPhone 16 Pro Max →</button>
+                            <a href="https://api.whatsapp.com/send?phone=5511945956609" target="_blank" class="btn-outline">Falar com Especialista</a>
+                        </div>
+                        <div class="hero-badges-bar">
+                            <div class="badge-item"><div class="badge-icon">🛡️</div><div><div class="badge-text-title">Garantia 90 dias</div><div class="badge-text-sub">Total Boaz360</div></div></div>
+                            <div class="badge-item"><div class="badge-icon">🔒</div><div><div class="badge-text-title">100% Seguro</div><div class="badge-text-sub">Mercado Pago</div></div></div>
+                            <div class="badge-item"><div class="badge-icon">💳</div><div><div class="badge-text-title">Até 18x</div><div class="badge-text-sub">Sem juros no Cartão</div></div></div>
+                            <div class="badge-item"><div class="badge-icon">⚡</div><div><div class="badge-text-title">Envio Rápido</div><div class="badge-text-sub">Seguro Incluso</div></div></div>
+                        </div>
+                    </div>
+                    <div class="hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=900&auto=format&fit=crop&q=85" alt="iPhone" class="hero-img-main">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Showcase Grid -->
+        <section style="padding: 40px 0 80px 0;">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <h2>Modelos em Destaque</h2>
+                        <p>Os aparelhos mais desejados com pronta entrega.</p>
+                    </div>
+                </div>
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <span class="product-tag-condition">Novo Lacrado</span>
+                        <div class="product-img-box" onclick="switchView('product', document.querySelectorAll('.mode-btn')[1])" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800" alt="iPhone 16 Pro Max">
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-storage-pill">256GB</span>
+                            <span class="product-storage-pill" style="color:#d4af37;">Titânio Natural</span>
+                        </div>
+                        <div class="product-name" onclick="switchView('product', document.querySelectorAll('.mode-btn')[1])" style="cursor:pointer;">
+                            iPhone 16 Pro Max 256GB
+                        </div>
+                        <div class="product-pricing">
+                            <div class="price-original">R$ 9.499,00</div>
+                            <div class="price-current">R$ 8.999,00</div>
+                            <div class="price-installments">12x de R$ 749,91 sem juros</div>
+                            <div class="card-actions">
+                                <button class="btn-gold" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">Comprar</button>
+                                <button class="btn-outline" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">🛒</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <span class="product-tag-condition">Seminovo Grau A+</span>
+                        <span class="product-battery-badge">🔋 98%</span>
+                        <div class="product-img-box" onclick="switchView('product', document.querySelectorAll('.mode-btn')[1])" style="cursor:pointer;">
+                            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800" alt="iPhone 15 Pro Max">
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-storage-pill">256GB</span>
+                            <span class="product-storage-pill" style="color:#d4af37;">Titânio Azul</span>
+                        </div>
+                        <div class="product-name">iPhone 15 Pro Max 256GB</div>
+                        <div class="product-pricing">
+                            <div class="price-original">R$ 7.499,00</div>
+                            <div class="price-current">R$ 6.999,00</div>
+                            <div class="price-installments">12x de R$ 583,25 sem juros</div>
+                            <div class="card-actions">
+                                <button class="btn-gold" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">Comprar</button>
+                                <button class="btn-outline" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">🛒</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <span class="product-tag-condition">Novo Lacrado</span>
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=800" alt="iPhone 16">
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-storage-pill">128GB</span>
+                            <span class="product-storage-pill" style="color:#d4af37;">Ultramarino</span>
+                        </div>
+                        <div class="product-name">iPhone 16 128GB</div>
+                        <div class="product-pricing">
+                            <div class="price-original">R$ 6.499,00</div>
+                            <div class="price-current">R$ 5.999,00</div>
+                            <div class="price-installments">12x de R$ 499,91 sem juros</div>
+                            <div class="card-actions">
+                                <button class="btn-gold" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">Comprar</button>
+                                <button class="btn-outline" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">🛒</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 4 -->
+                    <div class="product-card">
+                        <span class="product-tag-condition">Novo Lacrado</span>
+                        <div class="product-img-box">
+                            <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=800" alt="AirPods Pro 2">
+                        </div>
+                        <div class="product-meta">
+                            <span class="product-storage-pill">MagSafe USB-C</span>
+                            <span class="product-storage-pill" style="color:#d4af37;">Branco</span>
+                        </div>
+                        <div class="product-name">AirPods Pro (2ª Geração)</div>
+                        <div class="product-pricing">
+                            <div class="price-original">R$ 2.199,00</div>
+                            <div class="price-current">R$ 1.899,00</div>
+                            <div class="price-installments">12x de R$ 158,25 sem juros</div>
+                            <div class="card-actions">
+                                <button class="btn-gold" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">Comprar</button>
+                                <button class="btn-outline" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">🛒</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 2. PRODUCT DETAIL VIEW (Slide 02) -->
+    <div id="view-product" class="view-section">
+        <div class="container" style="padding-top: 60px;">
+            <button class="btn-outline" style="margin-bottom: 20px; padding: 8px 16px;" onclick="switchView('store', document.querySelectorAll('.mode-btn')[0])">
+                ← Voltar para a Loja
+            </button>
+            <div class="product-detail-grid">
+                <div>
+                    <div class="gallery-main">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=900" alt="iPhone 16 Pro Max Titânio Natural">
+                    </div>
+                </div>
+                <div class="product-detail-info">
+                    <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 12px;">
+                        <span class="product-tag-condition" style="position: static;">Novo Lacrado</span>
+                        <span class="product-battery-badge" style="position: static;">🔋 100% Saúde Bateria</span>
+                    </div>
+                    <h1>iPhone 16 Pro Max 256GB - Titânio Natural</h1>
+                    <div class="product-rating-row">
+                        <span>★★★★★</span>
+                        <span style="color: #94a3b8;">(128 avaliações de clientes verificados)</span>
+                    </div>
+
+                    <div class="product-price-box">
+                        <div style="font-size: 0.95rem; color: var(--text-dim); text-decoration: line-through;">De: R$ 9.499,00</div>
+                        <div class="product-price-big">R$ 8.999,00</div>
+                        <div class="product-installments-big">em até <strong>12x de R$ 749,91</strong> sem juros no cartão</div>
+                        <div style="font-size: 0.85rem; color: #2ecc71; margin-top: 6px;">✦ 5% de desconto extra pagando via PIX (R$ 8.549,05)</div>
+                    </div>
+
+                    <div style="margin-bottom: 24px;">
+                        <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--titanium); text-transform:uppercase; margin-bottom:8px;">Armazenamento</label>
+                        <div style="display:flex; gap:10px;">
+                            <div class="storage-btn-filter active">256GB</div>
+                            <div class="storage-btn-filter">512GB</div>
+                            <div class="storage-btn-filter">1TB</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;">
+                        <button class="btn-gold" style="width: 100%; padding: 16px; font-size: 1.05rem;" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">
+                            Comprar Agora
+                        </button>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <button class="btn-outline" style="padding: 14px;" onclick="switchView('cart', document.querySelectorAll('.mode-btn')[2])">
+                                🛒 Adicionar ao Carrinho
+                            </button>
+                            <a href="https://api.whatsapp.com/send?phone=5511945956609" target="_blank" class="btn-whatsapp" style="justify-content: center; padding: 14px;">
+                                💬 Falar com Especialista
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CART VIEW (Slide 04) -->
+    <div id="view-cart" class="view-section">
+        <div class="container" style="padding: 60px 24px;">
+            <h1 style="font-size: 2.2rem; color: #fff; margin-bottom: 24px;">Carrinho de Compras (Slide 04)</h1>
+            <div style="display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 32px;">
+                <div class="glass-panel" style="padding: 24px;">
+                    <!-- Item 1 -->
+                    <div style="display:flex; align-items:center; gap:20px; padding:20px 0; border-bottom:1px solid rgba(255,255,255,0.08);">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800" style="width:80px; height:80px; object-fit:contain; background:rgba(255,255,255,0.03); border-radius:8px; padding:6px;">
+                        <div style="flex:1;">
+                            <h4 style="color:#fff; font-size:1.05rem;">iPhone 16 Pro Max 256GB - Titânio Natural</h4>
+                            <div style="color:#94a3b8; font-size:0.8rem;">256GB • Titânio Natural • Novo Lacrado</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:1.1rem; font-weight:700; color:#fff;">R$ 8.999,00</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.05); padding:4px 10px; border-radius:6px; color:#fff;">
+                            1
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div style="display:flex; align-items:center; gap:20px; padding:20px 0;">
+                        <img src="https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=800" style="width:80px; height:80px; object-fit:contain; background:rgba(255,255,255,0.03); border-radius:8px; padding:6px;">
+                        <div style="flex:1;">
+                            <h4 style="color:#fff; font-size:1.05rem;">AirPods Pro (2ª Geração) MagSafe USB-C</h4>
+                            <div style="color:#94a3b8; font-size:0.8rem;">Branco • Novo Lacrado</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:1.1rem; font-weight:700; color:#fff;">R$ 1.899,00</div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.05); padding:4px 10px; border-radius:6px; color:#fff;">
+                            1
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel" style="padding: 28px;">
+                    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 20px;">Resumo Financeiro</h3>
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                            <span>Subtotal</span>
+                            <span style="color: #fff; font-weight: 600;">R$ 10.898,00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                            <span>Frete com Seguro</span>
+                            <span style="color: #2ecc71; font-weight: 600;">GRÁTIS</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; color: #fff; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+                            <span>Total</span>
+                            <span style="color: var(--gold-light);">R$ 10.898,00</span>
+                        </div>
+                    </div>
+                    <button class="btn-gold" style="width: 100%; padding: 16px; font-size: 1.05rem;" onclick="switchView('checkout', document.querySelectorAll('.mode-btn')[3])">
+                        Finalizar Compra →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. CHECKOUT VIEW (Slide 05) -->
+    <div id="view-checkout" class="view-section">
+        <div class="container" style="padding: 60px 24px;">
+            <h1 style="font-size: 2.2rem; color: #fff; margin-bottom: 24px;">Fluxo de Pagamento Seguro (Slide 05)</h1>
+            <div class="checkout-layout">
+                <div class="glass-panel" style="padding: 32px;">
+                    <h3 style="color:#fff; margin-bottom:16px;">⚡ Pagamento Imediato via PIX</h3>
+                    <div style="background: rgba(212,175,55,0.08); border: 1px solid var(--border-gold); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 20px;">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=00020126580014br.gov.bcb.pix0136boaz360-xunei-demo" style="background:#fff; padding:12px; border-radius:8px; margin-bottom:12px;">
+                        <div style="font-weight:700; color:#fff; font-size:1.1rem;">R$ 10.898,00</div>
+                        <div style="font-size:0.8rem; color:#2ecc71;">QR Code dinâmico com chave Mercado Pago</div>
+                    </div>
+                    <button class="btn-gold" style="width:100%; padding:14px;" onclick="alert('Pedido confirmado! Redirecionando para rastreio.');">
+                        Simular Confirmação do Pagamento
+                    </button>
+                </div>
+                <div class="glass-panel" style="padding: 24px;">
+                    <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 16px;">Resumo do Pedido</h3>
+                    <div style="color: #94a3b8; font-size: 0.9rem; line-height: 1.8;">
+                        <p>1x iPhone 16 Pro Max 256GB</p>
+                        <p>1x AirPods Pro 2 MagSafe</p>
+                        <hr style="border-color: rgba(255,255,255,0.08); margin: 12px 0;">
+                        <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; color:#fff;">
+                            <span>Total</span>
+                            <span style="color:#d4af37;">R$ 10.898,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ADMIN DASHBOARD VIEW (Slide 06) -->
+    <div id="view-admin" class="view-section">
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <div class="admin-brand">
+                    <div class="brand-logo-icon" style="width:34px; height:34px; font-size:1rem;"></div>
+                    <div>
+                        <div style="font-weight: 800; color: #fff; font-size: 1.05rem;">Boaz360 Admin</div>
+                        <div style="font-size: 0.65rem; color: #d4af37; letter-spacing: 1.5px; text-transform: uppercase;">Xunei iPhones</div>
+                    </div>
+                </div>
+                <ul class="admin-menu">
+                    <li class="admin-menu-item active"><a href="#"><span>📊</span> Dashboard</a></li>
+                    <li class="admin-menu-item"><a href="#"><span>📱</span> Produtos</a></li>
+                    <li class="admin-menu-item"><a href="#"><span>📦</span> Pedidos</a></li>
+                    <li class="admin-menu-item"><a href="#"><span>👥</span> Clientes</a></li>
+                    <li class="admin-menu-item"><a href="#"><span>📈</span> Relatórios</a></li>
+                </ul>
+            </aside>
+
+            <main class="admin-main">
+                <header class="admin-header">
+                    <div class="admin-header-title">
+                        <h1>Dashboard Gerencial (Slide 06)</h1>
+                        <p>Visão executiva em tempo real de vendas e operações.</p>
+                    </div>
+                    <div class="admin-user-pill">
+                        <div class="admin-user-avatar">A</div>
+                        <div style="font-size: 0.85rem;">
+                            <div style="font-weight: 700; color: #fff;">Administrador Boaz360</div>
+                            <div style="font-size: 0.72rem; color: #d4af37;">Boaz360 Gestão</div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-label">Vendas Hoje</div>
+                        <div class="kpi-value">R$ 11.750,00</div>
+                        <span class="kpi-delta positive">▲ +12.5%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Faturamento Total</div>
+                        <div class="kpi-value">R$ 294.432,00</div>
+                        <span class="kpi-delta positive">▲ +18.3%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Pedidos Concluídos</div>
+                        <div class="kpi-value">128</div>
+                        <span class="kpi-delta positive">▲ +5.2%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-label">Base de Clientes</div>
+                        <div class="kpi-value">532</div>
+                        <span class="kpi-delta positive">▲ +8.7%</span>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Vendas (Últimos 7 dias)</h3>
+                            <span style="font-size:0.8rem; color:#d4af37;">Faturamento</span>
+                        </div>
+                        <div style="height: 250px;">
+                            <canvas id="standaloneSalesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Pedidos por Status</h3>
+                        </div>
+                        <div style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                            <canvas id="standaloneStatusChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 6. PROPOSAL VIEW -->
+    <div id="view-proposal" class="view-section">
+        <iframe src="docs/Proposta_Executiva_Boaz360_Xunei.html" style="width:100%; height:100vh; border:none;"></iframe>
+    </div>
+
+    <script>
+        function switchView(viewName, btn) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.mode-btn').forEach(el => el.classList.remove('active'));
+            
+            const target = document.getElementById('view-' + viewName);
+            if (target) {
+                target.classList.add('active');
+            }
+            if (btn) {
+                btn.classList.add('active');
+            }
+
+            if (viewName === 'admin') {
+                initStandaloneCharts();
+            }
+        }
+
+        let chartsInitialized = false;
+        function initStandaloneCharts() {
+            if (chartsInitialized) return;
+            chartsInitialized = true;
+
+            const ctxLine = document.getElementById('standaloneSalesChart').getContext('2d');
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: ['10/05', '11/05', '12/05', '13/05', '14/05', '15/05', '16/05'],
+                    datasets: [{
+                        label: 'Faturamento (R$)',
+                        data: [18000, 24000, 21000, 32000, 29000, 41000, 48000],
+                        borderColor: '#d4af37',
+                        borderWidth: 3,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8e9bb0' } },
+                        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8e9bb0' } }
+                    }
+                }
+            });
+
+            const ctxDonut = document.getElementById('standaloneStatusChart').getContext('2d');
+            new Chart(ctxDonut, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Pago', 'Pendente', 'Cancelado'],
+                    datasets: [{
+                        data: [89, 27, 12],
+                        backgroundColor: ['#2ecc71', '#f1c40f', '#e74c3c'],
+                        borderColor: '#0f1118',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { color: '#8e9bb0' } } }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

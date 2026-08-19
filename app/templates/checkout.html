@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout Seguro | iPhone Prime Xunei & Boaz360{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="checkout-layout">
+        <!-- Left: Checkout Forms & Payment (Slide 05) -->
+        <div class="glass-panel" style="padding: 32px;">
+            <div class="step-indicator">
+                <div class="step-item active" id="step-tab-1">
+                    <span class="step-number">1</span>
+                    <span>Dados Pessoais</span>
+                </div>
+                <div class="step-item active" id="step-tab-2">
+                    <span class="step-number">2</span>
+                    <span>Endereço de Entrega</span>
+                </div>
+                <div class="step-item active" id="step-tab-3">
+                    <span class="step-number">3</span>
+                    <span>Pagamento Seguro</span>
+                </div>
+            </div>
+
+            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                <!-- 1. Customer Info -->
+                <div style="margin-bottom: 32px;">
+                    <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: #d4af37;">✦</span> 1. Identificação do Comprador
+                    </h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Nome Completo *</label>
+                            <input type="text" id="cust-name" class="form-control" required placeholder="Ex: Roberto Carlos">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">E-mail para Confirmação *</label>
+                            <input type="email" id="cust-email" class="form-control" required placeholder="seu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">WhatsApp (para rastreio) *</label>
+                            <input type="tel" id="cust-phone" class="form-control" required placeholder="(11) 99999-9999">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">CPF (para Emissão de Nota Fiscal)</label>
+                            <input type="text" id="cust-cpf" class="form-control" placeholder="000.000.000-00">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Address -->
+                <div style="margin-bottom: 32px;">
+                    <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: #d4af37;">✦</span> 2. Endereço de Envio (com Seguro Total)
+                    </h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label class="form-label">CEP</label>
+                            <input type="text" id="addr-zip" class="form-control" placeholder="00000-000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Cidade / UF</label>
+                            <input type="text" id="addr-city" class="form-control" placeholder="São Paulo / SP">
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label class="form-label">Rua / Avenida</label>
+                            <input type="text" id="addr-street" class="form-control" placeholder="Av. Paulista">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número</label>
+                            <input type="text" id="addr-number" class="form-control" placeholder="1000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Complemento</label>
+                            <input type="text" id="addr-comp" class="form-control" placeholder="Apto 42">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Payment Method Selection (Slide 05) -->
+                <div style="margin-bottom: 32px;">
+                    <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="color: #d4af37;">✦</span> 3. Forma de Pagamento
+                    </h3>
+                    
+                    <div class="payment-options-grid">
+                        <div class="payment-option-card selected" onclick="selectPayment('PIX', this)">
+                            <div style="font-weight: 700; color: #fff; margin-bottom: 4px;">⚡ PIX</div>
+                            <div style="font-size: 0.78rem; color: #2ecc71;">Aprovação Imediata • Desconto Extra</div>
+                        </div>
+                        <div class="payment-option-card" onclick="selectPayment('Cartão de Crédito', this)">
+                            <div style="font-weight: 700; color: #fff; margin-bottom: 4px;">💳 Cartão de Crédito</div>
+                            <div style="font-size: 0.78rem; color: var(--gold-light);">Até 12x sem juros</div>
+                        </div>
+                        <div class="payment-option-card" onclick="selectPayment('Cartão de Débito', this)">
+                            <div style="font-weight: 700; color: #fff; margin-bottom: 4px;">💳 Cartão de Débito</div>
+                            <div style="font-size: 0.78rem; color: #94a3b8;">Débito online imediato</div>
+                        </div>
+                        <div class="payment-option-card" onclick="selectPayment('Boleto Bancário', this)">
+                            <div style="font-weight: 700; color: #fff; margin-bottom: 4px;">📄 Boleto Bancário</div>
+                            <div style="font-size: 0.78rem; color: #94a3b8;">Vencimento em 3 dias úteis</div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Details Area -->
+                    <div id="payment-fields-area" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 20px;">
+                        <div id="pix-info-box">
+                            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                                <span style="font-size: 1.5rem;">📱</span>
+                                <div>
+                                    <div style="font-weight: 700; color: #fff;">Pagamento Instantâneo via PIX</div>
+                                    <div style="font-size: 0.82rem; color: #94a3b8;">O QR Code dinâmico e o código Copia e Cola serão gerados ao clicar em Finalizar.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-info-box" style="display:none;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label class="form-label">Número do Cartão</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000" class="form-control">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label class="form-label">Nome Impresso no Cartão</label>
+                                    <input type="text" placeholder="NOME COMO NO CARTÃO" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Validade</label>
+                                    <input type="text" placeholder="MM/AA" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">CVV</label>
+                                    <input type="text" placeholder="123" class="form-control">
+                                </div>
+                                <div class="form-group" style="grid-column: span 2;">
+                                    <label class="form-label">Parcelas</label>
+                                    <select id="card-installments" class="form-control">
+                                        <option value="1">1x à vista (sem juros)</option>
+                                        <option value="6">6x sem juros</option>
+                                        <option value="12" selected>12x sem juros</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-order" class="btn-gold" style="width: 100%; padding: 18px; font-size: 1.1rem; justify-content: center;">
+                    🔒 Confirmar e Pagar Pedido
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Order Items & Live Summary (Slide 05) -->
+        <div>
+            <div class="glass-panel" style="padding: 24px; position: sticky; top: 100px;">
+                <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 16px;">Resumo do Pedido</h3>
+                
+                <div id="checkout-items-list" style="max-height: 280px; overflow-y: auto; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px;">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                        <span>Subtotal</span>
+                        <span id="chk-subtotal" style="color:#fff;">R$ 0,00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                        <span>Frete Seguro</span>
+                        <span style="color:#2ecc71; font-weight: 600;">GRÁTIS</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 800; color: #fff; padding-top: 10px; border-top: 1px solid var(--border-subtle);">
+                        <span>Total</span>
+                        <span id="chk-total" style="color: var(--gold-light);">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.5); border-radius: 8px; padding: 12px; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: #94a3b8;">
+                    <span>🛡️</span>
+                    <span>Ambiente criptografado com tecnologia Mercado Pago e proteção Boaz360.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let selectedPaymentMethod = 'PIX';
+
+function selectPayment(method, element) {
+    selectedPaymentMethod = method;
+    document.querySelectorAll('.payment-option-card').forEach(el => el.classList.remove('selected'));
+    element.classList.add('selected');
+
+    const pixBox = document.getElementById('pix-info-box');
+    const cardBox = document.getElementById('card-info-box');
+
+    if (method === 'PIX') {
+        pixBox.style.display = 'block';
+        cardBox.style.display = 'none';
+    } else if (method.includes('Cartão')) {
+        pixBox.style.display = 'none';
+        cardBox.style.display = 'block';
+    } else {
+        pixBox.style.display = 'none';
+        cardBox.style.display = 'none';
+    }
+}
+
+async function loadCheckoutSummary() {
+    const items = StoreCart.getItems();
+    if (items.length === 0) {
+        window.location.href = "{{ url_for('store.catalog') }}";
+        return;
+    }
+
+    try {
+        const res = await fetch('/api/cart/items', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ items: items })
+        });
+        const data = await res.json();
+
+        let html = '';
+        data.items.forEach(item => {
+            html += `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <div style="color:#fff; font-weight:600; font-size:0.88rem;">${item.name}</div>
+                        <div style="color:#94a3b8; font-size:0.75rem;">${item.quantity}x • ${item.storage} • ${item.color}</div>
+                    </div>
+                    <div style="color:#d4af37; font-weight:700; font-size:0.9rem;">${item.item_total_formatted}</div>
+                </div>
+            `;
+        });
+
+        document.getElementById('checkout-items-list').innerHTML = html;
+        document.getElementById('chk-subtotal').innerText = data.subtotal_formatted;
+        document.getElementById('chk-total').innerText = data.total_formatted;
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+async function handleCheckout(event) {
+    event.preventDefault();
+    const btn = document.getElementById('btn-submit-order');
+    btn.disabled = true;
+    btn.innerText = 'Processando pedido...';
+
+    const items = StoreCart.getItems();
+    const customer = {
+        name: document.getElementById('cust-name').value,
+        email: document.getElementById('cust-email').value,
+        phone: document.getElementById('cust-phone').value,
+        cpf: document.getElementById('cust-cpf').value
+    };
+
+    const address = {
+        zipcode: document.getElementById('addr-zip').value,
+        city: document.getElementById('addr-city').value,
+        street: document.getElementById('addr-street').value,
+        number: document.getElementById('addr-number').value,
+        complement: document.getElementById('addr-comp').value
+    };
+
+    const payload = {
+        customer: customer,
+        address: address,
+        items: items,
+        payment_method: selectedPaymentMethod,
+        coupon_code: sessionStorage.getItem('applied_coupon') || ''
+    };
+
+    try {
+        const response = await fetch('/api/checkout/process', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+
+        if (result.success) {
+            StoreCart.clear();
+            sessionStorage.removeItem('applied_coupon');
+            window.location.href = result.redirect_url;
+        } else {
+            alert('Erro ao processar: ' + result.message);
+            btn.disabled = false;
+            btn.innerText = '🔒 Confirmar e Pagar Pedido';
+        }
+    } catch (err) {
+        console.error(err);
+        alert('Ocorreu um erro ao conectar com o servidor.');
+        btn.disabled = false;
+        btn.innerText = '🔒 Confirmar e Pagar Pedido';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadCheckoutSummary);
+</script>
+{% endblock %}

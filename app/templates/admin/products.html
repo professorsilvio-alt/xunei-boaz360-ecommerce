@@ -1,0 +1,70 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Gestão de Produtos | Boaz360 Admin{% endblock %}
+{% block page_title %}Catálogo de Produtos{% endblock %}
+{% block page_subtitle %}Cadastro, edição e controle de estoque de iPhones.{% endblock %}
+
+{% block content %}
+<div class="admin-table-card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <form method="GET" action="{{ url_for('admin.products') }}" style="display: flex; gap: 8px;">
+            <input type="text" name="q" value="{{ search }}" placeholder="Buscar por modelo ou nome..." class="form-control" style="width: 280px; padding: 8px 14px;">
+            <button type="submit" class="btn-outline" style="padding: 8px 16px;">Buscar</button>
+        </form>
+
+        <a href="{{ url_for('admin.product_new') }}" class="btn-gold" style="padding: 10px 20px; font-size: 0.9rem;">
+            + Cadastrar Novo iPhone
+        </a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Capacidade</th>
+                <th>Cor</th>
+                <th>Condição</th>
+                <th>Bateria</th>
+                <th>Preço Venda</th>
+                <th>Estoque</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+                <tr>
+                    <td style="display: flex; align-items: center; gap: 12px;">
+                        <img src="{{ p.image_url }}" alt="{{ p.name }}" style="width: 40px; height: 40px; object-fit: contain; background: rgba(255,255,255,0.04); border-radius: 6px; padding: 4px;">
+                        <div>
+                            <div style="font-weight: 700; color: #fff;">{{ p.name }}</div>
+                            <div style="font-size: 0.75rem; color: #94a3b8;">{{ p.model }}</div>
+                        </div>
+                    </td>
+                    <td><span class="product-storage-pill">{{ p.storage }}</span></td>
+                    <td>{{ p.color }}</td>
+                    <td><span style="color: #d4af37; font-size: 0.82rem; font-weight: 600;">{{ p.condition }}</span></td>
+                    <td>
+                        <span style="color: #2ecc71; font-weight: 700; font-size: 0.85rem;">
+                            {{ p.battery_health }}%
+                        </span>
+                    </td>
+                    <td style="font-weight: 800; color: #fff;">{{ p.current_price|currency }}</td>
+                    <td>
+                        <span style="font-weight: 700; color: {% if p.stock <= 3 %}#e74c3c{% else %}#2ecc71{% endif %};">
+                            {{ p.stock }} un.
+                        </span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="{{ url_for('admin.product_edit', id=p.id) }}" class="btn-outline" style="padding: 6px 12px; font-size: 0.78rem;">Editar</a>
+                            <form method="POST" action="{{ url_for('admin.product_delete', id=p.id) }}" onsubmit="return confirm('Deseja realmente excluir este produto?');">
+                                <button type="submit" style="background: none; border: none; color: #e74c3c; cursor: pointer; padding: 6px 10px; font-size: 0.85rem;">Excluir</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

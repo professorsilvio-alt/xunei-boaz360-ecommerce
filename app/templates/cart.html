@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Meu Carrinho | iPhone Prime Xunei{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 24px 80px 24px;">
+    <div style="margin-bottom: 32px;">
+        <h1 style="font-size: 2.2rem; color: #fff; margin-bottom: 8px;">Carrinho de Compras</h1>
+        <p style="color: #94a3b8; font-size: 0.95rem;">Confira os itens selecionados e aproveite as condições especiais de frete e parcelamento.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 32px; align-items: flex-start;">
+        <!-- Left: Cart Items List (Slide 04) -->
+        <div class="glass-panel" style="padding: 24px;">
+            <div id="cart-items-container">
+                <div style="text-align: center; padding: 40px;">
+                    <div style="color: #d4af37; font-size: 1.5rem; margin-bottom: 10px;">Carregando seu carrinho...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Summary & Coupon (Slide 04) -->
+        <div id="cart-summary-box" class="glass-panel" style="padding: 28px;">
+            <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle);">
+                Resumo do Pedido
+            </h3>
+
+            <!-- Coupon Box -->
+            <div style="margin-bottom: 24px;">
+                <label class="form-label">Cupom de Desconto</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="coupon-input" placeholder="Digite o cupom (ex: PRIME10)" class="form-control" style="text-transform: uppercase;">
+                    <button onclick="applyCoupon()" class="btn-outline" style="padding: 10px 18px; font-size: 0.85rem;">
+                        Aplicar
+                    </button>
+                </div>
+                <div id="coupon-feedback" style="font-size: 0.8rem; margin-top: 6px;"></div>
+            </div>
+
+            <!-- Financials -->
+            <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; font-size: 0.95rem;">
+                <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal-val" style="color: #fff; font-weight: 600;">R$ 0,00</span>
+                </div>
+                <div id="cart-discount-row" style="display: none; justify-content: space-between; color: #2ecc71;">
+                    <span>Desconto</span>
+                    <span id="cart-discount-val">- R$ 0,00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; color: var(--titanium);">
+                    <span>Frete com Seguro</span>
+                    <span style="color: #2ecc71; font-weight: 600;">GRÁTIS</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 800; color: #fff; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+                    <span>Total</span>
+                    <span id="cart-total-val" style="color: var(--gold-light);">R$ 0,00</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--gold-primary); text-align: right;">
+                    ou em até 12x sem juros no cartão
+                </div>
+            </div>
+
+            <a href="{{ url_for('store.checkout') }}" class="btn-gold" style="width: 100%; padding: 16px; font-size: 1.05rem; justify-content: center;">
+                Finalizar Compra
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+            </a>
+
+            <div style="text-align: center; margin-top: 16px;">
+                <a href="{{ url_for('store.catalog') }}" style="color: #94a3b8; font-size: 0.85rem; text-decoration: underline;">
+                    ← Continuar Comprando
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    loadCartPage();
+});
+</script>
+{% endblock %}

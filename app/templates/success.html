@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Pedido Confirmado #{{ order.order_number }} | iPhone Prime Xunei{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 24px 100px 24px; max-width: 800px;">
+    <div class="glass-panel" style="padding: 40px; text-align: center;">
+        <div style="width: 70px; height: 70px; background: rgba(46, 204, 113, 0.15); border: 2px solid #2ecc71; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; font-size: 2rem; color: #2ecc71;">
+            ✓
+        </div>
+
+        <h1 style="font-size: 2rem; color: #fff; margin-bottom: 8px;">Pedido Recebido com Sucesso!</h1>
+        <p style="color: #94a3b8; font-size: 1rem; margin-bottom: 24px;">
+            Obrigado por comprar na <strong>iPhone Prime Xunei</strong>. Seu pedido já foi registrado em nossa central operacional.
+        </p>
+
+        <div style="background: rgba(255,255,255,0.04); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 20px; margin-bottom: 32px; display: flex; justify-content: space-around; text-align: left;">
+            <div>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Número do Pedido</div>
+                <div style="font-weight: 800; color: var(--gold-light); font-size: 1.1rem;">#{{ order.order_number }}</div>
+            </div>
+            <div>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Status do Pagamento</div>
+                <div style="font-weight: 700; color: {% if order.payment_status == 'Pago' %}#2ecc71{% else %}#f1c40f{% endif %}; font-size: 1.1rem;">
+                    {{ order.payment_status }}
+                </div>
+            </div>
+            <div>
+                <div style="font-size: 0.8rem; color: #94a3b8;">Total Final</div>
+                <div style="font-weight: 800; color: #fff; font-size: 1.1rem;">{{ order.total|currency }}</div>
+            </div>
+        </div>
+
+        <!-- PIX QR Code if PIX -->
+        {% if order.payment_method == 'PIX' and order.payment_status == 'Pendente' %}
+            <div style="background: rgba(212, 175, 55, 0.08); border: 1px solid var(--border-gold); border-radius: 16px; padding: 28px; margin-bottom: 32px;">
+                <h3 style="color: #fff; font-size: 1.2rem; margin-bottom: 12px;">📱 Pague via PIX para Liberação Imediata</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">
+                    Abra o app do seu banco, escaneie o QR Code abaixo ou use o código Copia e Cola.
+                </p>
+
+                <div style="background: #fff; padding: 16px; border-radius: 12px; display: inline-block; margin-bottom: 16px;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=00020126580014br.gov.bcb.pix0136boaz360-xunei-{{ order.order_number }}" alt="QR Code PIX" style="width: 180px; height: 180px;">
+                </div>
+
+                <div style="max-width: 500px; margin: 0 auto;">
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" readonly id="pix-copy-input" value="00020126580014br.gov.bcb.pix0136boaz360-xunei-{{ order.order_number }}" class="form-control" style="font-size: 0.8rem;">
+                        <button onclick="navigator.clipboard.writeText(document.getElementById('pix-copy-input').value); alert('Código PIX copiado!');" class="btn-gold" style="padding: 10px 16px; font-size: 0.85rem;">
+                            Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Items Breakdown -->
+        <div style="text-align: left; margin-bottom: 32px;">
+            <h3 style="color: #fff; font-size: 1.1rem; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+                Itens do Pedido
+            </h3>
+            {% for item in order.items %}
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.92rem;">
+                    <div>
+                        <span style="color: #fff; font-weight: 600;">{{ item.product_name }}</span>
+                        <span style="color: #94a3b8; font-size: 0.8rem; margin-left: 8px;">({{ item.quantity }}x)</span>
+                    </div>
+                    <div style="color: var(--gold-light); font-weight: 700;">{{ item.total_price|currency }}</div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text=Olá! Acabei de fazer o pedido *#{{ order.order_number }}* e gostaria de acompanhar o status." target="_blank" class="btn-whatsapp">
+                💬 Acompanhar no WhatsApp
+            </a>
+            <a href="{{ url_for('store.index') }}" class="btn-outline">
+                Voltar à Loja
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

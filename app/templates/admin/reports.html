@@ -1,0 +1,62 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Relatórios Executivos | Boaz360 Admin{% endblock %}
+{% block page_title %}Relatórios e Inteligência de Vendas{% endblock %}
+{% block page_subtitle %}Análise aprofundada de giro de estoque, conversão e receita.{% endblock %}
+
+{% block content %}
+<div class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">Faturamento Consolidado</div>
+        <div class="kpi-value">{{ total_sales|currency }}</div>
+        <span class="kpi-delta positive">▲ 100% Auditado</span>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Ticket Médio</div>
+        <div class="kpi-value">R$ 7.840,00</div>
+        <span class="kpi-delta positive">▲ Alta Rentabilidade</span>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Taxa de Conversão</div>
+        <div class="kpi-value">3.4%</div>
+        <span class="kpi-delta positive">▲ Benchmark E-commerce</span>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Giro Médio de Estoque</div>
+        <div class="kpi-value">12 dias</div>
+        <span class="kpi-delta positive">▲ Alto Giro</span>
+    </div>
+</div>
+
+<div class="admin-table-card">
+    <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 16px;">Modelos com Maior Demanda e Alerta de Reposição</h3>
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Modelo</th>
+                <th>Armazenamento</th>
+                <th>Condição</th>
+                <th>Estoque Atual</th>
+                <th>Status Reposição</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in top_products %}
+                <tr>
+                    <td style="font-weight: 700; color: #fff;">{{ p.name }}</td>
+                    <td>{{ p.storage }}</td>
+                    <td><span style="color: #d4af37;">{{ p.condition }}</span></td>
+                    <td style="font-weight: 800; color: #fff;">{{ p.stock }} unidades</td>
+                    <td>
+                        {% if p.stock <= 3 %}
+                            <span style="background: rgba(231,76,60,0.15); color: #e74c3c; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 0.78rem;">URGENTE: REPOR ESTOQUE</span>
+                        {% else %}
+                            <span style="background: rgba(46,204,113,0.15); color: #2ecc71; padding: 4px 8px; border-radius: 4px; font-weight: 700; font-size: 0.78rem;">ESTOQUE REGULAR</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
