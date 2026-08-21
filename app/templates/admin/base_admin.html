@@ -52,6 +52,11 @@
                         <span>📈</span> Relatórios
                     </a>
                 </li>
+                <li class="admin-menu-item {% if request.endpoint == 'admin.homepage_settings' %}active{% endif %}">
+                    <a href="{{ url_for('admin.homepage_settings') }}">
+                        <span>🎨</span> Personalizar Loja
+                    </a>
+                </li>
                 <li class="admin-menu-item">
                     <a href="{{ url_for('store.index') }}" target="_blank">
                         <span>🌐</span> Ver Loja Virtual

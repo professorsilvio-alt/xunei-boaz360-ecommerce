@@ -14,9 +14,11 @@
 </head>
 <body>
     <!-- Top Bar -->
+    {% if settings.get('topbar_enabled', 'true') == 'true' %}
     <div class="top-bar">
-        <span>✦ TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS • GARANTIA DE 90 DIAS • PARCELAMENTO EM ATÉ 18X</span>
+        <span>{{ settings.get('topbar_text', '✦ TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS • GARANTIA DE 90 DIAS • PARCELAMENTO EM ATÉ 18X') }}</span>
     </div>
+    {% endif %}
 
     <!-- Glass Navbar -->
     <nav class="glass-nav">
@@ -24,17 +26,34 @@
             <a href="{{ url_for('store.index') }}" class="brand-logo">
                 <div class="brand-logo-icon"></div>
                 <div>
-                    <div class="brand-logo-text">iPhone Prime</div>
-                    <span class="brand-logo-sub">Xunei • Boaz360</span>
+                    <div class="brand-logo-text">{{ settings.get('store_name', 'iPhone Prime') }}</div>
+                    <span class="brand-logo-sub">{{ settings.get('store_subtitle', 'Xunei • Boaz360') }}</span>
                 </div>
             </a>
 
             <ul class="nav-links">
-                <li><a href="{{ url_for('store.index') }}" class="nav-link {% if request.endpoint == 'store.index' %}active{% endif %}">Início</a></li>
-                <li><a href="{{ url_for('store.catalog') }}" class="nav-link {% if request.endpoint == 'store.catalog' and not request.args.get('condition') %}active{% endif %}">iPhones</a></li>
-                <li><a href="{{ url_for('store.catalog', condition='Seminovo') }}" class="nav-link {% if request.args.get('condition') %}active{% endif %}">Seminovos</a></li>
-                <li><a href="{{ url_for('store.catalog', q='AirPods') }}" class="nav-link">Acessórios</a></li>
-                <li><a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text=Olá! Gostaria de atendimento exclusivo." target="_blank" class="nav-link">Atendimento</a></li>
+                {% if settings.get('nav_item1_enabled', 'true') == 'true' and settings.get('nav_item1_label') %}
+                    <li><a href="{{ settings.get('nav_item1_link', '/') }}" class="nav-link {% if request.path == settings.get('nav_item1_link', '/') %}active{% endif %}">{{ settings.get('nav_item1_label', 'Início') }}</a></li>
+                {% endif %}
+                {% if settings.get('nav_item2_enabled', 'true') == 'true' and settings.get('nav_item2_label') %}
+                    <li><a href="{{ settings.get('nav_item2_link', '/catalogo') }}" class="nav-link {% if request.path == settings.get('nav_item2_link', '/catalogo') and not request.args.get('condition') %}active{% endif %}">{{ settings.get('nav_item2_label', 'iPhones') }}</a></li>
+                {% endif %}
+                {% if settings.get('nav_item3_enabled', 'true') == 'true' and settings.get('nav_item3_label') %}
+                    <li><a href="{{ settings.get('nav_item3_link', '/catalogo?condition=Seminovo') }}" class="nav-link {% if request.args.get('condition') == 'Seminovo' or request.full_path == settings.get('nav_item3_link') %}active{% endif %}">{{ settings.get('nav_item3_label', 'Seminovos') }}</a></li>
+                {% endif %}
+                {% if settings.get('nav_item4_enabled', 'true') == 'true' and settings.get('nav_item4_label') %}
+                    <li><a href="{{ settings.get('nav_item4_link', '/catalogo?q=AirPods') }}" class="nav-link">{{ settings.get('nav_item4_label', 'Acessórios') }}</a></li>
+                {% endif %}
+                {% if settings.get('nav_item5_enabled', 'true') == 'true' and settings.get('nav_item5_label') %}
+                    {% if settings.get('nav_item5_link') == 'whatsapp' or 'whatsapp' in settings.get('nav_item5_link', '') %}
+                        <li><a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text={{ settings.get('whatsapp_message', 'Olá! Gostaria de atendimento exclusivo.')|urlencode }}" target="_blank" class="nav-link">{{ settings.get('nav_item5_label', 'Atendimento') }}</a></li>
+                    {% else %}
+                        <li><a href="{{ settings.get('nav_item5_link', '#') }}" class="nav-link">{{ settings.get('nav_item5_label', 'Atendimento') }}</a></li>
+                    {% endif %}
+                {% endif %}
+                {% if settings.get('nav_item6_enabled', 'false') == 'true' and settings.get('nav_item6_label') %}
+                    <li><a href="{{ settings.get('nav_item6_link', '#') }}" class="nav-link">{{ settings.get('nav_item6_label') }}</a></li>
+                {% endif %}
             </ul>
 
             <div class="nav-actions">
@@ -84,15 +103,15 @@
                     <div class="brand-logo" style="margin-bottom: 16px;">
                         <div class="brand-logo-icon"></div>
                         <div>
-                            <div class="brand-logo-text">iPhone Prime</div>
-                            <span class="brand-logo-sub">Xunei • Boaz360</span>
+                            <div class="brand-logo-text">{{ settings.get('store_name', 'iPhone Prime') }}</div>
+                            <span class="brand-logo-sub">{{ settings.get('store_subtitle', 'Xunei • Boaz360') }}</span>
                         </div>
                     </div>
                     <p style="color: #94a3b8; font-size: 0.88rem; max-width: 340px; margin-bottom: 20px;">
-                        Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.
+                        {{ settings.get('footer_about', 'Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.') }}
                     </p>
                     <div style="display: flex; gap: 12px;">
-                        <a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}" target="_blank" class="btn-whatsapp" style="padding: 8px 16px; font-size: 0.85rem;">
+                        <a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text={{ settings.get('whatsapp_message', 'Olá! Gostaria de consultar modelos de iPhone.')|urlencode }}" target="_blank" class="btn-whatsapp" style="padding: 8px 16px; font-size: 0.85rem;">
                             WhatsApp Oficial
                         </a>
                     </div>

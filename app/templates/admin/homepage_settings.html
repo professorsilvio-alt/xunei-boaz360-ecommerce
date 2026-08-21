@@ -1,0 +1,551 @@
+{% extends "admin/base_admin.html" %}
+
+{% block title %}Personalizar Loja & Tela Principal | Boaz360 Admin{% endblock %}
+{% block page_title %}🎨 Personalizar Tela Principal (Home){% endblock %}
+{% block page_subtitle %}Edite os textos, banners, menu de navegação, fotos, selos e canais de contato visíveis para os clientes na loja virtual.{% endblock %}
+
+{% block content %}
+<!-- Top Header Card -->
+<div class="glass-panel" style="padding: 24px 32px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <div>
+        <div style="font-size: 1.1rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px;">
+            <span>⚡</span> Central de Edição Visual da Vitrine Xunei
+        </div>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin: 4px 0 0 0;">
+            Selecione uma seção abaixo para editar ou veja todas juntas na página.
+        </p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <a href="{{ url_for('store.index') }}" target="_blank" class="btn-outline" style="padding: 10px 18px; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 6px;">
+            <span>👁️</span> Ver Loja do Cliente
+        </a>
+        <button type="submit" form="homepage-form" class="btn-gold" style="padding: 12px 24px; font-size: 0.95rem; font-weight: 700; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);">
+            💾 Salvar Alterações
+        </button>
+    </div>
+</div>
+
+<!-- Navigation Pills / Tabs -->
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;" id="nav-pills-container">
+    <button type="button" class="nav-pill-btn active" onclick="showSection('all', this)">📑 Ver Todas as Seções</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('hero', this)">🚀 1. Banner Principal (Hero)</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('topbar', this)">📢 2. Barra de Anúncios</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('navbar', this)">🧭 3. Menu de Navegação</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('badges', this)">🛡️ 4. Selos de Confiança</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('sections', this)">⭐ 5. Vitrine & Seminovos</button>
+    <button type="button" class="nav-pill-btn" onclick="showSection('contact', this)">💬 6. WhatsApp & Rodapé</button>
+</div>
+
+<style>
+.nav-pill-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #94a3b8;
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.nav-pill-btn:hover {
+    background: rgba(212, 175, 55, 0.15);
+    border-color: #d4af37;
+    color: #fff;
+}
+.nav-pill-btn.active {
+    background: linear-gradient(135deg, #d4af37 0%, #b89728 100%);
+    border-color: #d4af37;
+    color: #070709 !important;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+}
+.section-block {
+    background: var(--admin-card);
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+    transition: all 0.3s ease;
+}
+.section-block:hover {
+    border-color: rgba(212, 175, 55, 0.35);
+}
+.section-header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #d4af37;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+</style>
+
+<form method="POST" id="homepage-form">
+
+    <!-- SEÇÃO 1: HERO BANNER -->
+    <div id="section-hero" class="section-block">
+        <div class="section-header-badge">🚀 SEÇÃO 1</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Banner Principal (Hero)</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 24px;">O cartão de visitas principal que o cliente visualiza imediatamente ao abrir a loja.</p>
+
+        <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px;">
+            <div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label class="form-label" style="font-weight: 600; color: #d4af37;">Tag / Etiqueta Superior</label>
+                    <input type="text" name="hero_tag" value="{{ settings.get('hero_tag', '') }}" class="form-control" placeholder="✦ LANÇAMENTO OFICIAL APPLE 2025" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600; color: #fff;">Título Principal (Texto Branco)</label>
+                        <input type="text" name="hero_title_prefix" value="{{ settings.get('hero_title_prefix', '') }}" class="form-control" placeholder="iPhones que elevam" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600; color: #d4af37;">Destaque Dourado</label>
+                        <input type="text" name="hero_title_highlight" value="{{ settings.get('hero_title_highlight', '') }}" class="form-control" placeholder="suas possibilidades." style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #d4af37; padding: 12px; font-weight: 700;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 16px;">
+                    <label class="form-label" style="font-weight: 600; color: #fff;">Subtítulo / Descrição Explicativa</label>
+                    <textarea name="hero_subtitle" rows="3" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;" placeholder="A experiência definitiva em performance...">{{ settings.get('hero_subtitle', '') }}</textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600; color: #fff;">Botão 1 (Texto)</label>
+                        <input type="text" name="hero_btn1_text" value="{{ settings.get('hero_btn1_text', '') }}" class="form-control" placeholder="Ver Produtos" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" style="font-weight: 600; color: #fff;">Botão 1 (Link de Destino)</label>
+                        <input type="text" name="hero_btn1_link" value="{{ settings.get('hero_btn1_link', '') }}" class="form-control" placeholder="/catalogo" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" style="font-weight: 600; color: #fff;">Botão 2 de WhatsApp (Texto)</label>
+                    <input type="text" name="hero_btn2_text" value="{{ settings.get('hero_btn2_text', '') }}" class="form-control" placeholder="Falar com Especialista" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+                </div>
+            </div>
+
+            <!-- Preview da Imagem do iPhone -->
+            <div style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-gold); border-radius: 12px; padding: 20px; text-align: center; display: flex; flex-direction: column;">
+                <label class="form-label" style="text-align: left; display: block; font-weight: 600; color: #d4af37; margin-bottom: 8px;">URL da Foto do iPhone Destaque</label>
+                <input type="text" id="hero_image_url_input" name="hero_image_url" value="{{ settings.get('hero_image_url', '') }}" class="form-control" oninput="updateHeroPreview(this.value)" placeholder="https://..." style="background: rgba(0,0,0,0.6); border: 1px solid #444; color: #fff; padding: 10px; margin-bottom: 12px;">
+                
+                <div style="flex: 1; border-radius: 8px; overflow: hidden; background: #070709; border: 1px solid #222; min-height: 220px; display: flex; align-items: center; justify-content: center; padding: 10px;">
+                    <img id="hero_preview_img" src="{{ settings.get('hero_image_url', '') }}" alt="Hero Preview" style="max-height: 220px; max-width: 100%; object-fit: contain;">
+                </div>
+                <div style="color: #94a3b8; font-size: 0.75rem; margin-top: 8px;">Pré-visualização da imagem no Hero</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 2: TOP BAR ANÚNCIOS -->
+    <div id="section-topbar" class="section-block">
+        <div class="section-header-badge">📢 SEÇÃO 2</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Barra Superior de Avisos & Anúncios</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 20px;">Faixa exibida no topo absoluto de todas as páginas da loja virtual.</p>
+
+        <div style="background: rgba(212, 175, 55, 0.06); border: 1px solid var(--border-gold); border-radius: 10px; padding: 16px; margin-bottom: 18px;">
+            <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: #fff; font-weight: 700; font-size: 0.95rem;">
+                <input type="checkbox" name="topbar_enabled" value="true" {% if settings.get('topbar_enabled', 'true') == 'true' %}checked{% endif %} style="width: 22px; height: 22px; accent-color: #d4af37; cursor: pointer;">
+                Exibir Barra Superior de Avisos na Loja Virtual
+            </label>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="font-weight: 600; color: #fff;">Texto do Comunicado</label>
+            <input type="text" name="topbar_text" id="topbar_text_input" oninput="document.getElementById('topbar_live_preview').innerText = this.value" value="{{ settings.get('topbar_text', '') }}" class="form-control" placeholder="✦ TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS • GARANTIA DE 90 DIAS • PARCELAMENTO EM ATÉ 18X" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+        </div>
+
+        <div style="background: #000; border: 1px solid #d4af37; border-radius: 8px; padding: 12px 20px; text-align: center; font-size: 0.82rem; color: #d4af37; font-weight: 700; letter-spacing: 0.5px;">
+            <span style="opacity: 0.7; font-size: 0.72rem; display: block; margin-bottom: 4px; text-transform: uppercase;">Como os clientes veem no topo:</span>
+            <span id="topbar_live_preview">{{ settings.get('topbar_text', '') }}</span>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 3: MENU DE NAVEGAÇÃO (NAVBAR) -->
+    <div id="section-navbar" class="section-block">
+        <div class="section-header-badge">🧭 SEÇÃO 3</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Menu de Navegação Principal (Cabeçalho)</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 24px;">Configure os botões e links de navegação que aparecem no topo do site para o cliente (Início, iPhones, Seminovos, Acessórios, Atendimento, etc).</p>
+
+        <!-- Live Preview do Menu -->
+        <div style="background: rgba(15, 17, 24, 0.95); border: 1px solid var(--border-gold); border-radius: 12px; padding: 16px 24px; margin-bottom: 24px;">
+            <div style="font-size: 0.75rem; color: #d4af37; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;">Visualização da Barra de Menu do Cliente:</div>
+            <div style="display: flex; gap: 24px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 12px;">
+                <div style="font-weight: 800; color: #fff; font-size: 0.95rem; display: flex; align-items: center; gap: 6px;">
+                    <span style="color:#d4af37;"></span> {{ settings.get('store_name', 'iPhone Prime') }}
+                </div>
+                <div style="display: flex; gap: 20px; font-size: 0.88rem; font-weight: 600; color: #fff;">
+                    <span style="color: #d4af37; border-bottom: 2px solid #d4af37; padding-bottom: 2px;">{{ settings.get('nav_item1_label', 'Início') }}</span>
+                    <span style="color: #94a3b8;">{{ settings.get('nav_item2_label', 'iPhones') }}</span>
+                    <span style="color: #94a3b8;">{{ settings.get('nav_item3_label', 'Seminovos') }}</span>
+                    <span style="color: #94a3b8;">{{ settings.get('nav_item4_label', 'Acessórios') }}</span>
+                    <span style="color: #94a3b8;">{{ settings.get('nav_item5_label', 'Atendimento') }}</span>
+                    {% if settings.get('nav_item6_enabled') == 'true' and settings.get('nav_item6_label') %}
+                        <span style="color: #94a3b8;">{{ settings.get('nav_item6_label') }}</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;">
+            <!-- Nav Item 1 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #d4af37; font-weight: 800; font-size: 0.85rem;">ITEM 1 DO MENU</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item1_enabled" value="true" {% if settings.get('nav_item1_enabled', 'true') == 'true' %}checked{% endif %} style="accent-color: #d4af37;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item1_label" value="{{ settings.get('nav_item1_label', 'Início') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link de Destino</label>
+                    <input type="text" name="nav_item1_link" value="{{ settings.get('nav_item1_link', '/') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Nav Item 2 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #d4af37; font-weight: 800; font-size: 0.85rem;">ITEM 2 DO MENU</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item2_enabled" value="true" {% if settings.get('nav_item2_enabled', 'true') == 'true' %}checked{% endif %} style="accent-color: #d4af37;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item2_label" value="{{ settings.get('nav_item2_label', 'iPhones') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link de Destino</label>
+                    <input type="text" name="nav_item2_link" value="{{ settings.get('nav_item2_link', '/catalogo') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Nav Item 3 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #d4af37; font-weight: 800; font-size: 0.85rem;">ITEM 3 DO MENU</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item3_enabled" value="true" {% if settings.get('nav_item3_enabled', 'true') == 'true' %}checked{% endif %} style="accent-color: #d4af37;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item3_label" value="{{ settings.get('nav_item3_label', 'Seminovos') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link de Destino</label>
+                    <input type="text" name="nav_item3_link" value="{{ settings.get('nav_item3_link', '/catalogo?condition=Seminovo') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Nav Item 4 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #d4af37; font-weight: 800; font-size: 0.85rem;">ITEM 4 DO MENU</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item4_enabled" value="true" {% if settings.get('nav_item4_enabled', 'true') == 'true' %}checked{% endif %} style="accent-color: #d4af37;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item4_label" value="{{ settings.get('nav_item4_label', 'Acessórios') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link de Destino</label>
+                    <input type="text" name="nav_item4_link" value="{{ settings.get('nav_item4_link', '/catalogo?q=AirPods') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Nav Item 5 (Atendimento WhatsApp) -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #2ecc71; font-weight: 800; font-size: 0.85rem;">ITEM 5 (ATENDIMENTO)</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item5_enabled" value="true" {% if settings.get('nav_item5_enabled', 'true') == 'true' %}checked{% endif %} style="accent-color: #2ecc71;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item5_label" value="{{ settings.get('nav_item5_label', 'Atendimento') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link (use 'whatsapp' ou URL customizada)</label>
+                    <input type="text" name="nav_item5_link" value="{{ settings.get('nav_item5_link', 'whatsapp') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Nav Item 6 (Opcional) -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="color: #94a3b8; font-weight: 800; font-size: 0.85rem;">ITEM 6 (EXTRA / OPCIONAL)</span>
+                    <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #fff; cursor: pointer;">
+                        <input type="checkbox" name="nav_item6_enabled" value="true" {% if settings.get('nav_item6_enabled') == 'true' %}checked{% endif %} style="accent-color: #d4af37;">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Nome / Rótulo Exibido</label>
+                    <input type="text" name="nav_item6_label" value="{{ settings.get('nav_item6_label', '') }}" placeholder="Ex: Garantia Apple" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Link de Destino</label>
+                    <input type="text" name="nav_item6_link" value="{{ settings.get('nav_item6_link', '') }}" placeholder="Ex: /catalogo" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 4: SELOS DE CONFIANÇA -->
+    <div id="section-badges" class="section-block">
+        <div class="section-header-badge">🛡️ SEÇÃO 4</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">4 Selos de Confiança & Credibilidade</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 24px;">Exibidos em destaque na página inicial abaixo dos botões do banner principal.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <!-- Badge 1 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="color: #d4af37; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px;">CARD 1</div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Ícone / Emoji</label>
+                    <input type="text" name="badge1_icon" value="{{ settings.get('badge1_icon', '🛡️') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Título</label>
+                    <input type="text" name="badge1_title" value="{{ settings.get('badge1_title', 'Garantia 90 dias') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Subtítulo</label>
+                    <input type="text" name="badge1_sub" value="{{ settings.get('badge1_sub', 'Total Boaz360') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Badge 2 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="color: #d4af37; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px;">CARD 2</div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Ícone / Emoji</label>
+                    <input type="text" name="badge2_icon" value="{{ settings.get('badge2_icon', '🔒') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Título</label>
+                    <input type="text" name="badge2_title" value="{{ settings.get('badge2_title', '100% Seguro') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Subtítulo</label>
+                    <input type="text" name="badge2_sub" value="{{ settings.get('badge2_sub', 'Mercado Pago') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Badge 3 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="color: #d4af37; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px;">CARD 3</div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Ícone / Emoji</label>
+                    <input type="text" name="badge3_icon" value="{{ settings.get('badge3_icon', '💳') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Título</label>
+                    <input type="text" name="badge3_title" value="{{ settings.get('badge3_title', 'Até 18x') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Subtítulo</label>
+                    <input type="text" name="badge3_sub" value="{{ settings.get('badge3_sub', 'Sem juros no PIX/Cartão') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+
+            <!-- Badge 4 -->
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px;">
+                <div style="color: #d4af37; font-weight: 800; font-size: 0.85rem; margin-bottom: 12px;">CARD 4</div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Ícone / Emoji</label>
+                    <input type="text" name="badge4_icon" value="{{ settings.get('badge4_icon', '⚡') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group" style="margin-bottom: 10px;">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Título</label>
+                    <input type="text" name="badge4_title" value="{{ settings.get('badge4_title', 'Envio Imediato') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Subtítulo</label>
+                    <input type="text" name="badge4_sub" value="{{ settings.get('badge4_sub', 'Rastreio em tempo real') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 5: VITRINE & SEMINOVOS -->
+    <div id="section-sections" class="section-block">
+        <div class="section-header-badge">⭐ SEÇÃO 5</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">Vitrine de Produtos & Banner de Seminovos</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 24px;">Configurações dos blocos intermediários e promoção dos seminovos com inspeção técnica.</p>
+
+        <h3 style="color: #d4af37; font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;">1. Títulos da Seção de Destaques</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;">
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Título da Seção</label>
+                <input type="text" name="featured_section_title" value="{{ settings.get('featured_section_title', 'Modelos em Destaque') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Subtítulo / Descrição da Seção</label>
+                <input type="text" name="featured_section_subtitle" value="{{ settings.get('featured_section_subtitle', 'Os aparelhos mais cobiçados com condições exclusivas de pagamento.') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+            </div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 24px;">
+
+        <h3 style="color: #d4af37; font-size: 1.05rem; font-weight: 700; margin-bottom: 14px;">2. Banner Promocional de Seminovos (Grau A+)</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #d4af37;">Tag Superior</label>
+                <input type="text" name="promo_tag" value="{{ settings.get('promo_tag', 'SELEÇÃO PREMIUM') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Título Principal do Banner</label>
+                <input type="text" name="promo_title" value="{{ settings.get('promo_title', 'Seminovos Grau A+ com Garantia de 90 Dias') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" style="font-weight: 600; color: #fff;">Texto Explicativo do Banner</label>
+            <textarea name="promo_subtitle" rows="3" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">{{ settings.get('promo_subtitle', '') }}</textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Texto do Botão</label>
+                <input type="text" name="promo_btn_text" value="{{ settings.get('promo_btn_text', 'Ver Seminovos Disponíveis') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Link do Botão</label>
+                <input type="text" name="promo_btn_link" value="{{ settings.get('promo_btn_link', '/catalogo?condition=Seminovo') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 10px;">
+            </div>
+        </div>
+
+        <!-- Selo de 32+ Testes -->
+        <div style="background: rgba(0,0,0,0.5); border: 1px solid var(--border-gold); border-radius: 12px; padding: 18px;">
+            <div style="font-weight: 700; color: #d4af37; font-size: 0.88rem; margin-bottom: 12px;">Selo Numérico de Bancada Técnica</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 14px;">
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Número / Destaque</label>
+                    <input type="text" name="promo_stat_number" value="{{ settings.get('promo_stat_number', '32+') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #d4af37; font-weight: 800;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Rótulo</label>
+                    <input type="text" name="promo_stat_label" value="{{ settings.get('promo_stat_label', 'Pontos de Inspeção Técnica') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" style="font-size: 0.8rem; color: #94a3b8;">Itens Testados</label>
+                    <input type="text" name="promo_stat_desc" value="{{ settings.get('promo_stat_desc', 'Face ID, Câmeras, Bateria, Tela OLED') }}" class="form-control" style="background: rgba(0,0,0,0.6); border: 1px solid #333; color: #fff;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 6: WHATSAPP E INFORMAÇÕES GERAIS -->
+    <div id="section-contact" class="section-block">
+        <div class="section-header-badge">💬 SEÇÃO 6</div>
+        <h2 style="color: #fff; font-size: 1.35rem; font-weight: 800; margin-bottom: 6px;">WhatsApp Oficial, Marca & Rodapé</h2>
+        <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 24px;">Configuração do número comercial e informações institucionais da loja.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Nome da Marca / Loja</label>
+                <input type="text" name="store_name" value="{{ settings.get('store_name', 'iPhone Prime') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Subtítulo do Logo</label>
+                <input type="text" name="store_subtitle" value="{{ settings.get('store_subtitle', 'Xunei • Boaz360') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #2ecc71;">WhatsApp de Vendas (com DDI e DDD, ex: 5511945956609)</label>
+                <input type="text" name="whatsapp_number" value="{{ settings.get('whatsapp_number', '5511945956609') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #2ecc71; color: #fff; padding: 12px; font-weight: 700;">
+            </div>
+            <div class="form-group">
+                <label class="form-label" style="font-weight: 600; color: #fff;">Mensagem Automática Inicial do WhatsApp</label>
+                <input type="text" name="whatsapp_message" value="{{ settings.get('whatsapp_message', 'Olá! Gostaria de consultar modelos disponíveis.') }}" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" style="font-weight: 600; color: #fff;">Texto Institucional do Rodapé (Sobre a Loja)</label>
+            <textarea name="footer_about" rows="3" class="form-control" style="background: rgba(0,0,0,0.4); border: 1px solid #333; color: #fff; padding: 12px;">{{ settings.get('footer_about', 'Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.') }}</textarea>
+        </div>
+    </div>
+
+    <!-- Floating Action Bottom Bar -->
+    <div style="position: sticky; bottom: 20px; background: rgba(15, 17, 24, 0.95); backdrop-filter: blur(20px); border: 1px solid var(--border-gold); border-radius: 14px; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 100;">
+        <div style="color: #94a3b8; font-size: 0.88rem;">
+            💡 As alterações serão aplicadas instantaneamente para todos os visitantes da loja.
+        </div>
+        <div style="display: flex; gap: 12px;">
+            <a href="{{ url_for('store.index') }}" target="_blank" class="btn-outline" style="padding: 10px 20px; font-size: 0.9rem;">
+                👁️ Abrir Loja
+            </a>
+            <button type="submit" class="btn-gold" style="padding: 12px 32px; font-size: 1rem; font-weight: 700; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
+                💾 Salvar Todas as Alterações
+            </button>
+        </div>
+    </div>
+</form>
+
+<script>
+function showSection(sectionId, btn) {
+    // Update active pill
+    document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+        btn.classList.add('active');
+    }
+
+    const sections = ['hero', 'topbar', 'navbar', 'badges', 'sections', 'contact'];
+
+    if (sectionId === 'all') {
+        sections.forEach(id => {
+            const el = document.getElementById('section-' + id);
+            if (el) el.style.display = 'block';
+        });
+    } else {
+        sections.forEach(id => {
+            const el = document.getElementById('section-' + id);
+            if (el) {
+                el.style.display = (id === sectionId) ? 'block' : 'none';
+            }
+        });
+        const target = document.getElementById('section-' + sectionId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+}
+
+function updateHeroPreview(url) {
+    const img = document.getElementById('hero_preview_img');
+    if (img && url) {
+        img.src = url;
+    }
+}
+</script>
+{% endblock %}

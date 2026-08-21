@@ -38,10 +38,13 @@ def create_app(config_class=None):
 
     @app.context_processor
     def inject_globals():
+        from .models import Setting
+        settings_dict = Setting.get_all_dict()
         return {
-            'store_name': app.config.get('STORE_NAME', 'iPhone Prime - Xunei'),
-            'agency_name': app.config.get('AGENCY_NAME', 'Boaz360 Soluções Tecnológicas'),
-            'whatsapp_number': app.config.get('WHATSAPP_NUMBER', '5511945956609')
+            'settings': settings_dict,
+            'store_name': settings_dict.get('store_name', app.config.get('STORE_NAME', 'iPhone Prime')),
+            'agency_name': settings_dict.get('agency_name', app.config.get('AGENCY_NAME', 'Boaz360 Soluções Tecnológicas')),
+            'whatsapp_number': settings_dict.get('whatsapp_number', app.config.get('WHATSAPP_NUMBER', '5511945956609'))
         }
 
     # Register blueprints

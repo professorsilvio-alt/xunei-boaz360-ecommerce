@@ -141,3 +141,95 @@ class Setting(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     key = db.Column(db.String(100), unique=True, nullable=False)
     value = db.Column(db.Text, nullable=True)
+
+    DEFAULTS = {
+        'store_name': 'iPhone Prime',
+        'agency_name': 'Boaz360 Soluções Tecnológicas',
+        'store_subtitle': 'Xunei • Boaz360',
+        'whatsapp_number': '5511945956609',
+        'whatsapp_message': 'Olá! Gostaria de consultar modelos de iPhone disponíveis.',
+        'topbar_enabled': 'true',
+        'topbar_text': '✦ TECNOLOGIA, INOVAÇÃO E GESTÃO PARA ACELERAR RESULTADOS • GARANTIA DE 90 DIAS • PARCELAMENTO EM ATÉ 18X',
+        'hero_tag': 'LANÇAMENTO OFICIAL APPLE 2025',
+        'hero_title_prefix': 'iPhones que elevam',
+        'hero_title_highlight': 'suas possibilidades.',
+        'hero_subtitle': 'A experiência definitiva em performance, câmeras profissionais de 48 MP e acabamento aeroespacial em Titânio. Novos lacrados e seminovos certificados com 90 dias de garantia.',
+        'hero_btn1_text': 'Ver Produtos',
+        'hero_btn1_link': '/catalogo',
+        'hero_btn2_text': 'Falar com Especialista',
+        'hero_image_url': 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=900&auto=format&fit=crop&q=85',
+        'badge1_icon': '🛡️',
+        'badge1_title': 'Garantia 90 dias',
+        'badge1_sub': 'Total Boaz360',
+        'badge2_icon': '🔒',
+        'badge2_title': '100% Seguro',
+        'badge2_sub': 'Mercado Pago',
+        'badge3_icon': '💳',
+        'badge3_title': 'Até 18x',
+        'badge3_sub': 'Sem juros no PIX/Cartão',
+        'badge4_icon': '⚡',
+        'badge4_title': 'Envio Imediato',
+        'badge4_sub': 'Rastreio em tempo real',
+        'featured_section_title': 'Modelos em Destaque',
+        'featured_section_subtitle': 'Os aparelhos mais cobiçados com condições exclusivas de pagamento.',
+        'promo_tag': 'SELEÇÃO PREMIUM',
+        'promo_title': 'Seminovos Grau A+ com Garantia de 90 Dias',
+        'promo_subtitle': 'Todos os nossos seminovos passam por 32 testes rigorosos de bancada pela equipe técnica Boaz360. Saúde de bateria garantida acima de 90%, peças 100% originais e nota de transferência.',
+        'promo_btn_text': 'Ver Seminovos Disponíveis',
+        'promo_btn_link': '/catalogo?condition=Seminovo',
+        'promo_stat_number': '32+',
+        'promo_stat_label': 'Pontos de Inspeção Técnica',
+        'promo_stat_desc': 'Face ID, Câmeras, Bateria, Tela OLED',
+        'nav_item1_label': 'Início',
+        'nav_item1_link': '/',
+        'nav_item1_enabled': 'true',
+        'nav_item2_label': 'iPhones',
+        'nav_item2_link': '/catalogo',
+        'nav_item2_enabled': 'true',
+        'nav_item3_label': 'Seminovos',
+        'nav_item3_link': '/catalogo?condition=Seminovo',
+        'nav_item3_enabled': 'true',
+        'nav_item4_label': 'Acessórios',
+        'nav_item4_link': '/catalogo?q=AirPods',
+        'nav_item4_enabled': 'true',
+        'nav_item5_label': 'Atendimento',
+        'nav_item5_link': 'whatsapp',
+        'nav_item5_enabled': 'true',
+        'nav_item6_label': '',
+        'nav_item6_link': '',
+        'nav_item6_enabled': 'false',
+        'footer_about': 'Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.'
+    }
+
+    @classmethod
+    def get_all_dict(cls):
+        result = cls.DEFAULTS.copy()
+        try:
+            settings = cls.query.all()
+            for s in settings:
+                if s.key:
+                    result[s.key] = s.value if s.value is not None else ''
+        except Exception:
+            pass
+        return result
+
+    @classmethod
+    def get_val(cls, key, default=None):
+        try:
+            s = cls.query.filter_by(key=key).first()
+            if s and s.value is not None:
+                return s.value
+        except Exception:
+            pass
+        return default if default is not None else cls.DEFAULTS.get(key, '')
+
+    @classmethod
+    def set_val(cls, key, value):
+        s = cls.query.filter_by(key=key).first()
+        if not s:
+            s = cls(key=key, value=str(value) if value is not None else '')
+            db.session.add(s)
+        else:
+            s.value = str(value) if value is not None else ''
+        db.session.commit()
+

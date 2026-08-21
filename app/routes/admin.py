@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timedelta
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify
 from flask_login import login_user, logout_user, login_required, current_user
-from ..models import db, User, Product, Order, OrderItem, Customer, Coupon
+from ..models import db, User, Product, Order, OrderItem, Customer, Coupon, Setting
 
 admin_bp = Blueprint('admin', __name__)
 
@@ -191,3 +191,43 @@ def reports():
     total_sales = db.session.query(db.func.sum(Order.total)).filter(Order.payment_status == 'Pago').scalar() or 294432.00
     top_products = Product.query.order_by(Product.stock.asc()).limit(5).all()
     return render_template('admin/reports.html', total_sales=total_sales, top_products=top_products)
+
+@admin_bp.route('/personalizar-home', methods=['GET', 'POST'])
+@login_required
+def homepage_settings():
+    if request.method == 'POST':
+        editable_fields = [
+            'store_name', 'store_subtitle', 'whatsapp_number', 'whatsapp_message',
+            'topbar_enabled', 'topbar_text',
+            'hero_tag', 'hero_title_prefix', 'hero_title_highlight', 'hero_subtitle',
+            'hero_btn1_text', 'hero_btn1_link', 'hero_btn2_text', 'hero_image_url',
+            'badge1_icon', 'badge1_title', 'badge1_sub',
+            'badge2_icon', 'badge2_title', 'badge2_sub',
+            'badge3_icon', 'badge3_title', 'badge3_sub',
+            'badge4_icon', 'badge4_title', 'badge4_sub',
+            'featured_section_title', 'featured_section_subtitle',
+            'promo_tag', 'promo_title', 'promo_subtitle',
+            'promo_btn_text', 'promo_btn_link',
+            'promo_stat_number', 'promo_stat_label', 'promo_stat_desc',
+            'nav_item1_label', 'nav_item1_link', 'nav_item1_enabled',
+            'nav_item2_label', 'nav_item2_link', 'nav_item2_enabled',
+            'nav_item3_label', 'nav_item3_link', 'nav_item3_enabled',
+            'nav_item4_label', 'nav_item4_link', 'nav_item4_enabled',
+            'nav_item5_label', 'nav_item5_link', 'nav_item5_enabled',
+            'nav_item6_label', 'nav_item6_link', 'nav_item6_enabled',
+            'footer_about'
+        ]
+        
+        for field in editable_fields:
+            if field in ['topbar_enabled', 'nav_item1_enabled', 'nav_item2_enabled', 'nav_item3_enabled', 'nav_item4_enabled', 'nav_item5_enabled', 'nav_item6_enabled']:
+                val = 'true' if field in request.form else 'false'
+            else:
+                val = request.form.get(field, '').strip()
+            Setting.set_val(field, val)
+            
+        flash('Configurações da Tela Principal atualizadas com sucesso!', 'success')
+        return redirect(url_for('admin.homepage_settings'))
+        
+    current_settings = Setting.get_all_dict()
+    return render_template('admin/homepage_settings.html', settings=current_settings)
+

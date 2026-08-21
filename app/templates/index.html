@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}iPhone Prime | iPhones que elevam suas possibilidades - Xunei & Boaz360{% endblock %}
+{% block title %}{{ settings.get('store_name', 'iPhone Prime') }} | {{ settings.get('hero_title_prefix', 'iPhones que elevam') }} {{ settings.get('hero_title_highlight', 'suas possibilidades.') }}{% endblock %}
 
 {% block content %}
 <!-- Hero Section (Slide 01) -->
@@ -10,61 +10,61 @@
         <div class="hero-grid">
             <div>
                 <div class="hero-tag">
-                    <span>✦</span> LANÇAMENTO OFICIAL APPLE 2025
+                    <span>✦</span> {{ settings.get('hero_tag', 'LANÇAMENTO OFICIAL APPLE 2025') }}
                 </div>
                 <h1 class="hero-title">
-                    iPhones que elevam <span>suas possibilidades.</span>
+                    {{ settings.get('hero_title_prefix', 'iPhones que elevam') }} <span>{{ settings.get('hero_title_highlight', 'suas possibilidades.') }}</span>
                 </h1>
                 <p class="hero-subtitle">
-                    A experiência definitiva em performance, câmeras profissionais de 48 MP e acabamento aeroespacial em Titânio. Novos lacrados e seminovos certificados com 90 dias de garantia.
+                    {{ settings.get('hero_subtitle', 'A experiência definitiva em performance, câmeras profissionais de 48 MP e acabamento aeroespacial em Titânio. Novos lacrados e seminovos certificados com 90 dias de garantia.') }}
                 </p>
 
                 <div class="hero-cta-group">
-                    <a href="{{ url_for('store.catalog') }}" class="btn-gold">
-                        Ver Produtos
+                    <a href="{{ settings.get('hero_btn1_link', url_for('store.catalog')) }}" class="btn-gold">
+                        {{ settings.get('hero_btn1_text', 'Ver Produtos') }}
                         <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                         </svg>
                     </a>
-                    <a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text=Olá! Gostaria de consultar modelos disponíveis." target="_blank" class="btn-outline">
-                        Falar com Especialista
+                    <a href="https://api.whatsapp.com/send?phone={{ whatsapp_number }}&text={{ settings.get('whatsapp_message', 'Olá! Gostaria de consultar modelos disponíveis.')|urlencode }}" target="_blank" class="btn-outline">
+                        {{ settings.get('hero_btn2_text', 'Falar com Especialista') }}
                     </a>
                 </div>
 
                 <div class="hero-badges-bar">
                     <div class="badge-item">
-                        <div class="badge-icon">🛡️</div>
+                        <div class="badge-icon">{{ settings.get('badge1_icon', '🛡️') }}</div>
                         <div>
-                            <div class="badge-text-title">Garantia 90 dias</div>
-                            <div class="badge-text-sub">Total Boaz360</div>
+                            <div class="badge-text-title">{{ settings.get('badge1_title', 'Garantia 90 dias') }}</div>
+                            <div class="badge-text-sub">{{ settings.get('badge1_sub', 'Total Boaz360') }}</div>
                         </div>
                     </div>
                     <div class="badge-item">
-                        <div class="badge-icon">🔒</div>
+                        <div class="badge-icon">{{ settings.get('badge2_icon', '🔒') }}</div>
                         <div>
-                            <div class="badge-text-title">100% Seguro</div>
-                            <div class="badge-text-sub">Mercado Pago</div>
+                            <div class="badge-text-title">{{ settings.get('badge2_title', '100% Seguro') }}</div>
+                            <div class="badge-text-sub">{{ settings.get('badge2_sub', 'Mercado Pago') }}</div>
                         </div>
                     </div>
                     <div class="badge-item">
-                        <div class="badge-icon">💳</div>
+                        <div class="badge-icon">{{ settings.get('badge3_icon', '💳') }}</div>
                         <div>
-                            <div class="badge-text-title">Até 18x</div>
-                            <div class="badge-text-sub">Sem juros no PIX/Cartão</div>
+                            <div class="badge-text-title">{{ settings.get('badge3_title', 'Até 18x') }}</div>
+                            <div class="badge-text-sub">{{ settings.get('badge3_sub', 'Sem juros no PIX/Cartão') }}</div>
                         </div>
                     </div>
                     <div class="badge-item">
-                        <div class="badge-icon">⚡</div>
+                        <div class="badge-icon">{{ settings.get('badge4_icon', '⚡') }}</div>
                         <div>
-                            <div class="badge-text-title">Envio Imediato</div>
-                            <div class="badge-text-sub">Rastreio em tempo real</div>
+                            <div class="badge-text-title">{{ settings.get('badge4_title', 'Envio Imediato') }}</div>
+                            <div class="badge-text-sub">{{ settings.get('badge4_sub', 'Rastreio em tempo real') }}</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="hero-image-wrap">
-                <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=900&auto=format&fit=crop&q=85" alt="iPhone 16 Pro Max Titânio" class="hero-img-main">
+                <img src="{{ settings.get('hero_image_url', 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=900&auto=format&fit=crop&q=85') }}" alt="iPhone Destaque" class="hero-img-main">
             </div>
         </div>
     </div>
@@ -75,8 +75,8 @@
     <div class="container">
         <div class="section-header">
             <div class="section-title-wrap">
-                <h2>Modelos em Destaque</h2>
-                <p>Os aparelhos mais cobiçados com condições exclusivas de pagamento.</p>
+                <h2>{{ settings.get('featured_section_title', 'Modelos em Destaque') }}</h2>
+                <p>{{ settings.get('featured_section_subtitle', 'Os aparelhos mais cobiçados com condições exclusivas de pagamento.') }}</p>
             </div>
             <a href="{{ url_for('store.catalog') }}" class="btn-outline" style="font-size: 0.88rem; padding: 8px 18px;">
                 Ver Catálogo Completo →
@@ -133,25 +133,26 @@
     <div class="container">
         <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center;">
             <div>
-                <span style="color: #d4af37; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;">SELEÇÃO PREMIUM</span>
-                <h2 style="font-size: 2.4rem; color: #fff; margin: 10px 0 16px 0;">Seminovos Grau A+ com Garantia de 90 Dias</h2>
+                <span style="color: #d4af37; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;">{{ settings.get('promo_tag', 'SELEÇÃO PREMIUM') }}</span>
+                <h2 style="font-size: 2.4rem; color: #fff; margin: 10px 0 16px 0;">{{ settings.get('promo_title', 'Seminovos Grau A+ com Garantia de 90 Dias') }}</h2>
                 <p style="color: #94a3b8; font-size: 1.05rem; margin-bottom: 24px;">
-                    Todos os nossos seminovos passam por 32 testes rigorosos de bancada pela equipe técnica Boaz360. Saúde de bateria garantida acima de 90%, peças 100% originais e nota de transferência.
+                    {{ settings.get('promo_subtitle', 'Todos os nossos seminovos passam por 32 testes rigorosos de bancada pela equipe técnica Boaz360. Saúde de bateria garantida acima de 90%, peças 100% originais e nota de transferência.') }}
                 </p>
                 <div style="display: flex; gap: 16px;">
-                    <a href="{{ url_for('store.catalog', condition='Seminovo') }}" class="btn-gold">
-                        Ver Seminovos Disponíveis
+                    <a href="{{ settings.get('promo_btn_link', url_for('store.catalog', condition='Seminovo')) }}" class="btn-gold">
+                        {{ settings.get('promo_btn_text', 'Ver Seminovos Disponíveis') }}
                     </a>
                 </div>
             </div>
             <div style="text-align: center;">
                 <div style="background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(212, 175, 55, 0.3); border-radius: 16px; padding: 24px; display: inline-block;">
-                    <div style="font-size: 2.8rem; font-weight: 900; color: #d4af37; font-family: 'Outfit';">32+</div>
-                    <div style="color: #fff; font-weight: 600;">Pontos de Inspeção Técnica</div>
-                    <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 4px;">Face ID, Câmeras, Bateria, Tela OLED</div>
+                    <div style="font-size: 2.8rem; font-weight: 900; color: #d4af37; font-family: 'Outfit';">{{ settings.get('promo_stat_number', '32+') }}</div>
+                    <div style="color: #fff; font-weight: 600;">{{ settings.get('promo_stat_label', 'Pontos de Inspeção Técnica') }}</div>
+                    <div style="color: #94a3b8; font-size: 0.8rem; margin-top: 4px;">{{ settings.get('promo_stat_desc', 'Face ID, Câmeras, Bateria, Tela OLED') }}</div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 {% endblock %}
+
