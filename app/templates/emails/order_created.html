@@ -1,0 +1,101 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 25px;">
+    <span class="badge badge-gold">Pedido Recebido com Sucesso</span>
+    <h1 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 15px 0 8px 0;">
+        Olá, {{ order.customer.name.split(' ')[0] }}!
+    </h1>
+    <p style="font-size: 14px; color: #9ca3af; margin: 0; line-height: 1.5;">
+        Recebemos o seu pedido <strong style="color: #d4af37;">#{{ order.order_number }}</strong>. Agradecemos pela confiança na nossa curadoria de tecnologia premium!
+    </p>
+</div>
+
+<!-- Order Summary Box -->
+<div class="card-box">
+    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #282a3a; padding-bottom: 10px; margin-bottom: 15px;">
+        <span style="font-size: 13px; font-weight: 700; color: #d4af37; text-transform: uppercase;">Itens do Pedido</span>
+        <span style="font-size: 12px; color: #9ca3af;">{{ order.items|length }} item(ns)</span>
+    </div>
+
+    {% for item in order.items %}
+    <div class="item-row">
+        <table width="100%" cellpadding="0" cellspacing="0" border="0">
+            <tr>
+                <td style="vertical-align: top;">
+                    <div style="font-weight: 600; font-size: 14px; color: #ffffff;">{{ item.product_name }}</div>
+                    <div style="font-size: 12px; color: #9ca3af; margin-top: 3px;">
+                        {{ item.storage or '' }} {% if item.color %}• {{ item.color }}{% endif %} • <span style="color: #d4af37;">{{ item.condition or 'Certificado' }}</span>
+                    </div>
+                </td>
+                <td style="text-align: right; vertical-align: top; width: 100px;">
+                    <div style="font-size: 13px; color: #9ca3af;">Qtd: {{ item.quantity }}</div>
+                    <div style="font-weight: 700; font-size: 14px; color: #d4af37; margin-top: 3px;">
+                        {{ item.total_price|currency }}
+                    </div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    {% endfor %}
+
+    <!-- Totals Table -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top: 15px; border-top: 1px solid #282a3a; padding-top: 15px;">
+        <tr>
+            <td style="font-size: 13px; color: #9ca3af; padding: 4px 0;">Subtotal:</td>
+            <td style="text-align: right; font-size: 13px; color: #ffffff; padding: 4px 0;">{{ order.subtotal|currency }}</td>
+        </tr>
+        {% if order.discount and order.discount > 0 %}
+        <tr>
+            <td style="font-size: 13px; color: #4ade80; padding: 4px 0;">Desconto Cupom ({{ order.coupon_code }}):</td>
+            <td style="text-align: right; font-size: 13px; color: #4ade80; padding: 4px 0;">- {{ order.discount|currency }}</td>
+        </tr>
+        {% endif %}
+        <tr>
+            <td style="font-size: 13px; color: #9ca3af; padding: 4px 0;">Frete / Envio:</td>
+            <td style="text-align: right; font-size: 13px; color: #ffffff; padding: 4px 0;">
+                {% if order.shipping_cost == 0 %}
+                    <span style="color: #4ade80; font-weight: 600;">Grátis (Cortesia)</span>
+                {% else %}
+                    {{ order.shipping_cost|currency }}
+                {% endif %}
+            </td>
+        </tr>
+        <tr>
+            <td style="font-size: 16px; font-weight: 700; color: #ffffff; padding: 12px 0 4px 0; border-top: 1px solid #323547;">Total Geral:</td>
+            <td style="text-align: right; font-size: 18px; font-weight: 800; color: #d4af37; padding: 12px 0 4px 0; border-top: 1px solid #323547;">{{ order.total|currency }}</td>
+        </tr>
+    </table>
+</div>
+
+<!-- Payment & Delivery Info -->
+<div class="card-box" style="background-color: #141620;">
+    <h3 style="font-size: 13px; font-weight: 700; color: #d4af37; text-transform: uppercase; margin: 0 0 12px 0;">
+        Forma de Pagamento e Entrega
+    </h3>
+    <p style="font-size: 13px; color: #d1d5db; margin: 0 0 6px 0;">
+        <strong>Método:</strong> {{ order.payment_method }} 
+        <span class="badge {% if order.payment_status == 'Pago' %}badge-green{% else %}badge-gold{% endif %}" style="margin-left: 6px;">
+            {{ order.payment_status }}
+        </span>
+    </p>
+    {% if order.customer.address_street %}
+    <p style="font-size: 13px; color: #9ca3af; margin: 0; line-height: 1.5;">
+        <strong>Endereço de Entrega:</strong><br>
+        {{ order.customer.address_street }}, nº {{ order.customer.address_number or 'S/N' }}
+        {% if order.customer.address_complement %} ({{ order.customer.address_complement }}){% endif %}<br>
+        {{ order.customer.address_neighborhood or '' }} • {{ order.customer.address_city }}/{{ order.customer.address_state }} - CEP: {{ order.customer.address_zipcode }}
+    </p>
+    {% endif %}
+</div>
+
+<!-- Action Button -->
+<div style="text-align: center; margin-top: 25px;">
+    <p style="font-size: 13px; color: #9ca3af; margin-bottom: 5px;">
+        Acompanhe seu pedido em tempo real pelo nosso portal:
+    </p>
+    <a href="http://127.0.0.1:5000/pedido/{{ order.order_number }}" class="btn-gold" target="_blank">
+        Visualizar Detalhes do Pedido
+    </a>
+</div>
+{% endblock %}

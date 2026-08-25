@@ -1,8 +1,8 @@
 {% extends "admin/base_admin.html" %}
 
 {% block title %}Gestão de Pedidos | Boaz360 Admin{% endblock %}
-{% block page_title %}Controle de Pedidos{% endblock %}
-{% block page_subtitle %}Gerencie status de pagamento, emissão e rastreamento de entregas.{% endblock %}
+{% block page_title %}Controle de Pedidos & Notificações{% endblock %}
+{% block page_subtitle %}Gerencie status de pagamento, emissão, rastreamento e disparos de avisos em tempo real.{% endblock %}
 
 {% block content %}
 <div class="admin-table-card">
@@ -15,18 +15,22 @@
                 <th>Itens</th>
                 <th>Método</th>
                 <th>Total</th>
-                <th>Pagamento</th>
-                <th>Status Envio</th>
-                <th>Ações</th>
+                <th>Status Pagamento / Envio</th>
+                <th>Atualizar Status</th>
+                <th style="text-align: right;">Comunicação VIP</th>
             </tr>
         </thead>
         <tbody>
             {% for o in orders %}
                 <tr>
-                    <td style="font-weight: 800; color: #fff;">#{{ o.order_number }}</td>
+                    <td style="font-weight: 800; color: #fff;">
+                        #{{ o.order_number }}
+                    </td>
                     <td>
                         <div style="font-weight: 600; color: #fff;">{{ o.customer.name if o.customer else 'Cliente' }}</div>
-                        <div style="font-size: 0.75rem; color: #94a3b8;">{{ o.customer.phone if o.customer else '' }}</div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">
+                            {{ o.customer.phone if o.customer else '' }} {% if o.customer and o.customer.email %}• {{ o.customer.email }}{% endif %}
+                        </div>
                     </td>
                     <td style="color: #94a3b8; font-size: 0.82rem;">{{ o.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
                     <td>
@@ -37,24 +41,58 @@
                     <td><span style="color: #d4af37; font-weight: 600;">{{ o.payment_method }}</span></td>
                     <td style="font-weight: 800; color: #fff;">{{ o.total|currency }}</td>
                     <td>
-                        <span class="status-pill status-{{ o.payment_status.lower() }}">
-                            {{ o.payment_status }}
-                        </span>
+                        <div style="display: flex; flex-direction: column; gap: 4px;">
+                            <span class="status-pill status-{{ o.payment_status.lower() }}" style="font-size: 0.75rem; text-align: center;">
+                                {{ o.payment_status }}
+                            </span>
+                            <span style="font-size: 0.72rem; color: #cbd5e1; text-align: center; background: rgba(255,255,255,0.05); padding: 2px 6px; border-radius: 4px;">
+                                📦 {{ o.order_status }}
+                            </span>
+                        </div>
                     </td>
                     <td>
-                        <span style="color: #fff; font-size: 0.85rem; font-weight: 600;">
-                            {{ o.order_status }}
-                        </span>
-                    </td>
-                    <td>
-                        <form method="POST" action="{{ url_for('admin.update_order_status', id=o.id) }}" style="display: flex; gap: 6px;">
-                            <select name="payment_status" style="background: rgba(255,255,255,0.08); border: 1px solid var(--admin-border); color: #fff; font-size: 0.75rem; padding: 4px; border-radius: 4px;">
-                                <option value="Pago" {% if o.payment_status == 'Pago' %}selected{% endif %}>Pago</option>
-                                <option value="Pendente" {% if o.payment_status == 'Pendente' %}selected{% endif %}>Pendente</option>
-                                <option value="Cancelado" {% if o.payment_status == 'Cancelado' %}selected{% endif %}>Cancelado</option>
-                            </select>
-                            <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 0.75rem;">OK</button>
+                        <form method="POST" action="{{ url_for('admin.update_order_status', id=o.id) }}" style="display: flex; flex-direction: column; gap: 6px;">
+                            <div style="display: flex; gap: 4px;">
+                                <select name="payment_status" title="Status de Pagamento" style="background: rgba(255,255,255,0.08); border: 1px solid var(--admin-border); color: #fff; font-size: 0.72rem; padding: 4px; border-radius: 4px;">
+                                    <option value="Pago" {% if o.payment_status == 'Pago' %}selected{% endif %}>Pago</option>
+                                    <option value="Pendente" {% if o.payment_status == 'Pendente' %}selected{% endif %}>Pendente</option>
+                                    <option value="Cancelado" {% if o.payment_status == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+                                </select>
+                                <select name="order_status" title="Status de Envio" style="background: rgba(255,255,255,0.08); border: 1px solid var(--admin-border); color: #fff; font-size: 0.72rem; padding: 4px; border-radius: 4px;">
+                                    <option value="Novo" {% if o.order_status == 'Novo' %}selected{% endif %}>Novo</option>
+                                    <option value="Em Separação" {% if o.order_status == 'Em Separação' %}selected{% endif %}>Em Separação</option>
+                                    <option value="Enviado" {% if o.order_status == 'Enviado' %}selected{% endif %}>Enviado</option>
+                                    <option value="Entregue" {% if o.order_status == 'Entregue' %}selected{% endif %}>Entregue</option>
+                                    <option value="Cancelado" {% if o.order_status == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 4px;">
+                                <input type="text" name="tracking_code" placeholder="Cód. Rastreio (opcional)" style="background: rgba(255,255,255,0.05); border: 1px solid var(--admin-border); color: #fff; font-size: 0.7rem; padding: 3px 6px; border-radius: 4px; width: 100%;">
+                                <button type="submit" class="btn-outline" style="padding: 3px 8px; font-size: 0.72rem; white-space: nowrap;">Salvar</button>
+                            </div>
                         </form>
+                    </td>
+                    <td style="text-align: right;">
+                        <div style="display: flex; justify-content: flex-end; gap: 6px; align-items: center;">
+                            {% if wa_links.get(o.id) %}
+                            <a href="{{ wa_links.get(o.id) }}" target="_blank" class="btn-outline" style="background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.4); color: #4ade80; padding: 4px 8px; font-size: 0.75rem; text-decoration: none; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px;" title="Conversar com o cliente no WhatsApp">
+                                <span>💬</span> WhatsApp
+                            </a>
+                            {% endif %}
+
+                            <form method="POST" action="{{ url_for('admin.resend_order_notification', id=o.id) }}" style="display: inline-block;">
+                                <input type="hidden" name="event_type" value="order_created">
+                                <button type="submit" class="btn-outline" style="padding: 4px 8px; font-size: 0.75rem;" title="Reenviar Notificação Automática por E-mail / WhatsApp">
+                                    <span>🔔</span>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="9" style="text-align: center; color: #94a3b8; padding: 30px;">
+                        Nenhum pedido registrado no sistema.
                     </td>
                 </tr>
             {% endfor %}

@@ -218,6 +218,20 @@ def process_checkout():
         
     db.session.commit()
     
+    # Trigger automatic notifications
+    try:
+        from ..services.notifier import notify_order_created, notify_low_stock
+        from ..models import Setting
+        notify_order_created(order)
+        
+        # Check for low stock alerts
+        threshold = int(Setting.get_val('low_stock_threshold', '2') or 2)
+        for p in products:
+            if p.stock <= threshold:
+                notify_low_stock(p)
+    except Exception as e:
+        current_app.logger.error(f"Erro ao disparar notificações do pedido {order.order_number}: {e}")
+    
     # Simulate PIX QR Code payload
     pix_payload = {
         'qr_code_base64': 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + f"00020126580014br.gov.bcb.pix0136boaz360-xunei-pix-key-520400005303986540{total:.2f}5802BR5913BOAZ360 XUNEI6009SAO PAULO62070503***6304",
@@ -244,9 +258,16 @@ def mercadopago_webhook():
     
     if topic == 'payment' and mp_id:
         order = Order.query.filter_by(mercadopago_id=str(mp_id)).first()
-        if order:
+        if order and order.payment_status != 'Pago':
             order.payment_status = 'Pago'
             order.order_status = 'Em Separação'
             db.session.commit()
             
+            try:
+                from ..services.notifier import notify_payment_confirmed
+                notify_payment_confirmed(order)
+            except Exception as e:
+                current_app.logger.error(f"Erro ao disparar notificação de pagamento: {e}")
+            
     return jsonify({'status': 'ok'}), 200
+

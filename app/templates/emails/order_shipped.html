@@ -1,0 +1,44 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 25px;">
+    <span class="badge badge-blue">🚀 Pedido Despachado / Em Trânsito</span>
+    <h1 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 15px 0 8px 0;">
+        Seu pacote está a caminho, {{ order.customer.name.split(' ')[0] }}!
+    </h1>
+    <p style="font-size: 14px; color: #9ca3af; margin: 0; line-height: 1.5;">
+        O pedido <strong style="color: #60a5fa;">#{{ order.order_number }}</strong> foi coletado e despachado com seguro total de transporte.
+    </p>
+</div>
+
+<!-- Tracking Box -->
+<div class="card-box" style="border: 1px solid #3b82f6; background-color: #101524; text-align: center;">
+    <div style="font-size: 12px; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;">
+        Código de Rastreamento
+    </div>
+    <div style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: 2px; font-family: monospace; background-color: #1a2236; padding: 10px 15px; border-radius: 8px; display: inline-block;">
+        {{ tracking_code or 'BX-EXPRESS-' ~ order.order_number[-6:] }}
+    </div>
+    <p style="font-size: 12px; color: #9ca3af; margin: 12px 0 0 0;">
+        Transportadora / Correios Expresso com Aviso de Recebimento (AR)
+    </p>
+</div>
+
+<!-- Tips Box -->
+<div class="card-box">
+    <h3 style="font-size: 13px; font-weight: 700; color: #d4af37; text-transform: uppercase; margin: 0 0 10px 0;">
+        Dicas para a entrega
+    </h3>
+    <ul style="font-size: 12px; color: #9ca3af; margin: 0; padding-left: 20px; line-height: 1.6;">
+        <li>Certifique-se de que haverá um responsável no endereço cadastrado com documento de identidade.</li>
+        <li>Verifique a integridade do lacre holográfico no momento do recebimento.</li>
+    </ul>
+</div>
+
+<!-- Action Button -->
+<div style="text-align: center; margin-top: 25px;">
+    <a href="http://127.0.0.1:5000/pedido/{{ order.order_number }}" class="btn-gold" target="_blank">
+        Rastrear e Ver Pedido
+    </a>
+</div>
+{% endblock %}

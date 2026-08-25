@@ -1,0 +1,50 @@
+{% extends "emails/base_email.html" %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 25px;">
+    <span class="badge badge-green">✓ Pagamento Confirmado</span>
+    <h1 style="font-size: 22px; font-weight: 700; color: #ffffff; margin: 15px 0 8px 0;">
+        Excelente notícia, {{ order.customer.name.split(' ')[0] }}!
+    </h1>
+    <p style="font-size: 14px; color: #9ca3af; margin: 0; line-height: 1.5;">
+        Confirmamos o pagamento do seu pedido <strong style="color: #4ade80;">#{{ order.order_number }}</strong> no valor de <strong style="color: #d4af37;">{{ order.total|currency }}</strong>.
+    </p>
+</div>
+
+<!-- Process Status Box -->
+<div class="card-box" style="border-left: 4px solid #22c55e;">
+    <h3 style="font-size: 14px; font-weight: 700; color: #ffffff; margin: 0 0 10px 0;">
+        🔬 O que acontece agora?
+    </h3>
+    <p style="font-size: 13px; color: #d1d5db; margin: 0 0 10px 0; line-height: 1.6;">
+        Seu aparelho já foi encaminhado para a <strong>fase de separação e verificação técnica final</strong> pela equipe de engenharia da <strong>Boaz360</strong>.
+    </p>
+    <ul style="font-size: 12px; color: #9ca3af; margin: 0; padding-left: 20px; line-height: 1.6;">
+        <li>Higienização especializada e teste de 32 pontos de bancada.</li>
+        <li>Emissão do Certificado de Garantia de 90 Dias.</li>
+        <li>Embalagem com lacre de segurança anti-impacto.</li>
+    </ul>
+</div>
+
+<!-- Order Summary Recap -->
+<div class="card-box">
+    <div style="font-size: 13px; font-weight: 700; color: #d4af37; text-transform: uppercase; margin-bottom: 12px;">
+        Resumo dos Aparelhos
+    </div>
+    {% for item in order.items %}
+    <div class="item-row">
+        <div style="font-weight: 600; font-size: 14px; color: #ffffff;">{{ item.product_name }}</div>
+        <div style="font-size: 12px; color: #9ca3af; margin-top: 3px;">
+            Qtd: {{ item.quantity }} • {{ item.storage or '' }} {{ item.color or '' }}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Action Button -->
+<div style="text-align: center; margin-top: 25px;">
+    <a href="http://127.0.0.1:5000/pedido/{{ order.order_number }}" class="btn-gold" target="_blank">
+        Acompanhar Status de Preparação
+    </a>
+</div>
+{% endblock %}

@@ -57,12 +57,18 @@
                         <span>🎨</span> Personalizar Loja
                     </a>
                 </li>
+                <li class="admin-menu-item {% if request.endpoint == 'admin.notifications_settings' %}active{% endif %}">
+                    <a href="{{ url_for('admin.notifications_settings') }}">
+                        <span>🔔</span> Notificações
+                    </a>
+                </li>
                 <li class="admin-menu-item">
                     <a href="{{ url_for('store.index') }}" target="_blank">
                         <span>🌐</span> Ver Loja Virtual
                     </a>
                 </li>
             </ul>
+
 
             <div style="border-top: 1px solid var(--admin-border); padding-top: 16px;">
                 <a href="{{ url_for('admin.logout') }}" style="display: flex; align-items: center; gap: 10px; color: #e74c3c; font-size: 0.88rem; font-weight: 600;">

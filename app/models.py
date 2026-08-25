@@ -198,7 +198,26 @@ class Setting(db.Model):
         'nav_item6_label': '',
         'nav_item6_link': '',
         'nav_item6_enabled': 'false',
-        'footer_about': 'Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.'
+        'footer_about': 'Plataforma exclusiva de iPhones novos e seminovos certificados com padrão internacional de qualidade e garantia estendida.',
+        # Notificações e Canais
+        'notify_email_enabled': 'true',
+        'notify_whatsapp_enabled': 'true',
+        'smtp_host': '',
+        'smtp_port': '587',
+        'smtp_user': '',
+        'smtp_password': '',
+        'smtp_from_email': 'pedidos@boaz360.com',
+        'smtp_from_name': 'iPhone Prime • Xunei & Boaz360',
+        'smtp_use_tls': 'true',
+        'whatsapp_webhook_url': '',
+        'whatsapp_webhook_token': '',
+        'admin_notify_email': 'contato@boaz360.com',
+        'admin_notify_phone': '5511945956609',
+        'notify_on_order_created': 'true',
+        'notify_on_payment_confirmed': 'true',
+        'notify_on_order_shipped': 'true',
+        'notify_on_low_stock': 'true',
+        'low_stock_threshold': '2'
     }
 
     @classmethod
@@ -232,4 +251,28 @@ class Setting(db.Model):
         else:
             s.value = str(value) if value is not None else ''
         db.session.commit()
+
+
+class NotificationLog(db.Model):
+    __tablename__ = 'notification_logs'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    channel = db.Column(db.String(20), nullable=False) # email, whatsapp
+    event_type = db.Column(db.String(50), nullable=False) # order_created, payment_confirmed, order_shipped, low_stock, test
+    recipient = db.Column(db.String(120), nullable=False)
+    recipient_name = db.Column(db.String(150), nullable=True)
+    subject = db.Column(db.String(255), nullable=True)
+    content_preview = db.Column(db.Text, nullable=True)
+    status = db.Column(db.String(20), default='sent') # sent, simulated, failed
+    error_message = db.Column(db.Text, nullable=True)
+    order_id = db.Column(db.Integer, db.ForeignKey('orders.id'), nullable=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+    order = db.relationship('Order', backref=db.backref('notification_logs', lazy=True, cascade="all, delete-orphan"))
+
+    @property
+    def formatted_created_at(self):
+        if not self.created_at:
+            return ""
+        return self.created_at.strftime('%d/%m/%Y %H:%M:%S')
 
